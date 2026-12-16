@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ուսանող.am — Բուհական հարթակ</title>
+<style>
+:root{
+  --g:#249e63;
+  --g2:#197849;
+  --b:#1468a8;
+  --b2:#0d4775;
+  --teal:#1c6e64;
+  --ink:#1b3140;
+  --muted:#657b8a;
+  --bg:#f3f7f9;
+  --card:#ffffff;
+  --line:#d7e3ea;
+  --red:#c93b3b;
+  --yellow:#f4c430;
+  --soft:#eaf3f8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:14.5px/1.55 "Noto Sans Armenian",Sylfaen,system-ui,-apple-system,sans-serif;
+}
+header{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+  padding:11px 4vw;
+  background:var(--card);
+  border-bottom:3px solid var(--g);
+  box-shadow:0 2px 10px rgba(27,49,64,.05);
+  position:sticky;
+  top:0;
+  z-index:25;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:24px;
+  font-weight:800;
+  color:var(--b);
+  margin-right:auto;
+  cursor:pointer;
+  user-select:none;
+}
+.logo span em{font-style:normal;color:var(--g)}
+.nav-strip{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.nav-pill{
+  background:#fff;
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:6px 13px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  margin:0;
+}
+.nav-pill.active,.nav-pill:hover{
+  background:var(--b);
+  color:#fff;
+  border-color:var(--b);
+}
+main{max-width:1020px;margin:20px auto;padding:0 14px 48px}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:20px;
+  margin-bottom:16px;
+  box-shadow:0 3px 14px rgba(27,49,64,.04);
+}
+h1,h2,h3{margin:0 0 12px;line-height:1.3}
+h2{
+  border-bottom:1px solid var(--line);
+  padding-bottom:9px;
+  text-align:center;
+  color:var(--b2);
+}
+label{display:block;margin:10px 0 4px;font-weight:600;font-size:13.5px}
+input,select,textarea{
+  width:100%;
+  padding:8px 10px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  font:inherit;
+  background:#fff;
+  color:var(--ink);
+}
+button{
+  background:var(--g);
+  color:#fff;
+  border:0;
+  border-radius:6px;
+  padding:8px 15px;
+  font:inherit;
+  font-weight:600;
+  cursor:pointer;
+  margin:6px 6px 0 0;
+  transition:transform .12s ease,opacity .15s ease;
+}
+button:hover{opacity:.94;transform:translateY(-1px)}
+button.b{background:var(--b)}
+button.r{background:var(--red)}
+button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);margin:0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px}
+.hero{text-align:center;padding:28px 20px}
+.hero p.sub{color:var(--muted);max-width:680px;margin:0 auto 14px}
+.edu-wave{width:100%;height:64px;margin:8px 0 14px;overflow:visible}
+.edu-wave .wave-line{
+  stroke-dasharray:840;
+  animation:eduFlow 4.2s linear infinite;
+}
+.edu-wave .wave-dot{
+  animation:eduPulse 2.4s ease-in-out infinite;
+  transform-box:fill-box;
+  transform-origin:center;
+}
+@keyframes eduFlow{from{stroke-dashoffset:840}to{stroke-dashoffset:-840}}
+@keyframes eduPulse{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.25);opacity:.65}}
+
+/* Օրացուցային դասացուցակի ոճը (նման օրինակին) */
+.cal-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+.cal-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cal-btn{
+  background:#fff;
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:6px 12px;
+  font-size:13px;
+  font-weight:600;
+  margin:0;
+  cursor:pointer;
+}
+.cal-btn:hover{background:#f5f9fb}
+.cal-title{font-weight:700;font-size:15px;color:var(--ink);min-width:170px;text-align:center}
+.seg-group{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg-btn{
+  background:#fff;
+  color:var(--ink);
+  border:0;
+  border-right:1px solid var(--line);
+  border-radius:0;
+  padding:6px 14px;
+  font-size:13px;
+  font-weight:700;
+  margin:0;
+  cursor:pointer;
+}
+.seg-btn:last-child{border-right:0}
+.seg-btn.active{background:var(--teal);color:#fff}
+
+.cal-meta{font-size:12.5px;color:var(--muted);margin:12px 0 14px}
+.lesson-card{
+  display:grid;
+  grid-template-columns:86px 1fr 126px;
+  gap:14px;
+  align-items:center;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:14px 16px;
+  margin-bottom:12px;
+  background:#fff;
+}
+.lesson-card.aa-row{
+  border:2px solid var(--red);
+  background:#fff7f7;
+}
+.slot-box{text-align:center;border-right:1px solid #eef3f6;padding-right:10px}
+.slot-circle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:#edf4f7;
+  color:#426073;
+  font-weight:700;
+  font-size:14px;
+  margin-bottom:5px;
+}
+.slot-time{font-size:11px;color:var(--muted);line-height:1.3}
+.lesson-main h4{margin:0 0 4px;font-size:15px;color:#163244}
+.lesson-line{font-size:13px;color:#2c4759;margin:2px 0}
+.lesson-sub{font-size:12.5px;color:var(--muted)}
+.lesson-right{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  border-left:1px solid #eef3f6;
+  padding-left:10px;
+  text-align:center;
+}
+.att-pill{
+  display:inline-block;
+  padding:3px 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+}
+.att-pill.present{background:#e3f4ec;color:#197849;border:1px solid #b5e2cc}
+.att-pill.absent{background:#fde8e8;color:#b82525;border:1px solid #f4bcbc}
+.att-pill.none{background:#f2f6f8;color:#6c8291;border:1px solid #dce6ec}
+.dash-sep{color:#9db0bc;font-size:13px;line-height:1}
+.gr-label{font-size:11.5px;color:var(--muted)}
+
+.week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.day-col{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fcfefe}
+.day-col h4{margin:0 0 8px;font-size:13.5px;color:var(--b2);border-bottom:1px solid #e7eff4;padding-bottom:4px}
+.mini-item{font-size:12.5px;padding:6px 8px;border-radius:6px;background:#f4f8fa;margin-bottom:6px;border-left:3px solid var(--g)}
+.mini-item.aa-row{border-left-color:var(--red);background:#fff3f3}
+
+.month-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.m-head{text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:4px}
+.m-cell{
+  min-height:78px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:6px;
+  background:#fff;
+  font-size:12px;
+  cursor:pointer;
+}
+.m-cell.empty{background:#f8fbfd;cursor:default}
+.m-cell.today{border-color:var(--b);background:#f0f8ff}
+.m-dot{margin-top:4px;font-size:11px;background:#e5f3fa;color:var(--b2);padding:2px 5px;border-radius:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.note{
+  border-left:4px solid var(--b);
+  background:var(--soft);
+  padding:11px 14px;
+  border-radius:0 6px 6px 0;
+  margin:12px 0;
+  font-size:13.5px;
+}
+.aa-alert{
+  border:2px solid var(--red);
+  background:#fff0f0;
+  color:#8f1d1d;
+  padding:10px 14px;
+  border-radius:8px;
+  font-weight:700;
+  margin:10px 0;
+}
+.photo{
+  width:105px;
+  height:140px;
+  object-fit:cover;
+  border:2px solid var(--line);
+  border-radius:6px;
+}
+.flex-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{
+  border-bottom:1px solid var(--line);
+  padding:8px;
+  text-align:left;
+  vertical-align:top;
+  white-space:pre-wrap;
+}
+th{color:var(--muted);font-size:12.5px;background:#f8fbfd}
+.score-circle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:42px;
+  height:42px;
+  padding:0 9px;
+  border-radius:999px;
+  font-weight:800;
+  font-size:13.5px;
+  line-height:1;
+}
+.sc-green{background:#1fa362;color:#fff}
+.sc-blue{background:#1572b5;color:#fff}
+.sc-yellow{background:#f5c82c;color:#111}
+.sc-red{background:#cf3636;color:#fff}
+.sc-gray{background:#738898;color:#fff}
+
+.att-dot{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  font-size:12px;
+  font-weight:800;
+  margin-right:4px;
+}
+.att-p{background:#fff;color:#1468a8;border:2px solid #1468a8}
+.att-a{background:#cf3636;color:#fff}
+
+.item-box{
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:12px 14px;
+  margin-bottom:10px;
+  background:#fcfefe;
+}
+.msg{color:var(--red);font-weight:700;margin-top:8px}
+.ok{color:var(--g2);font-weight:700;margin-top:8px}
+.print-footer{display:none}
+
+@media(max-width:680px){
+  .lesson-card{grid-template-columns:1fr;gap:10px}
+  .slot-box,.lesson-right{border:0;padding:0;align-items:flex-start;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Մաքուր PDF / տպագրական ռեժիմ՝ առանց կողային կամ ավելորդ տարրերի, միայն օրն ու ժամը ներքևում */
+@media print{
+  header,.nav-strip,.np,.cal-toolbar,.edu-wave{display:none!important}
+  body{background:#fff;color:#000}
+  main{max-width:100%;margin:0;padding:0}
+  .card{border:1px solid #d5e3ea;box-shadow:none;page-break-inside:avoid}
+  .print-footer{
+    display:block!important;
+    margin-top:20px;
+    padding-top:10px;
+    border-top:1px solid #94a3b8;
+    font-size:12.5px;
+    color:#334155;
+    text-align:center;
+  }
+}
+</style>
+</head>
+<body>
+<header></header>
+<main></main>
+
+<script>
+const KEY = 'usanogh_am_v2';
+const FALLBACK_KEY = 'usanogh_am_v1';
+const ADMIN_EMAIL = 'xachikghukasyan36@gmail.com';
+const DEFAULT_PASS = '@Xach2008';
+
+const UNI_NAME = 'Խաչատուր Աբովյանի անվան հայկական պետական մանկավարժական համալսարան';
+const FACULTY_NAME = 'Կուլտուրա, օպերատորություն, գեղարվեստական լուսանկարչություն և սոցիալ-մշակութային գործունեություն';
+const DEPT_NAME = 'Գեղարվեստական լուսանկարչություն';
+
+const SLOT_TIMES = {
+  1: '08:15 - 09:00',
+  2: '09:05 - 09:50',
+  3: '09:55 - 10:40',
+  4: '10:50 - 11:35',
+  5: '11:40 - 12:25',
+  6: '12:35 - 13:20'
+};
+
+const SEED_DOCTORS = [
+  { id: 'doc_1', name: 'Ա․ ՖԻՐՅԱՆ', spec: 'Ընդհանուր հոգեբանություն', login: 'xachikghukasyan36@gmail.com', passPlain: '@Xach2008', off: false },
+  { id: 'doc_2', name: 'Ա․ ԱՂԱՋԱՆՅԱՆ', spec: 'Ֆոտոկոմպոզիցիա', login: 'xachikghukasyan66@gmail.com', passPlain: '@Xach2008', off: false },
+  { id: 'doc_3', name: 'Հ․ Բալասանյան', spec: 'Օտար լեզու', login: 'xachikghukasyan71@gmail.com', passPlain: '@Xach2008', off: false },
+  { id: 'doc_4', name: 'Ա․ Թադևոսյան', spec: 'ՏՀՏ', login: 'xachikghukasyan2008@gmail.com', passPlain: '@Xach2008', off: false },
+  { id: 'doc_5', name: 'Ռ․ Հարությունյան', spec: 'Հայոց լեզու և խոսքի մշակույթ', login: 'xachikghukasyan59@gmail.com', passPlain: '@Xach2008', off: false },
+  { id: 'doc_6', name: 'Ա․ Ստեփանյան', spec: 'Ֆիզկուլտուրա', login: 'xachikghukasyan@gmail.com', passPlain: '@Xach2008', off: false },
+  { id: 'doc_7', name: 'Ա․Ա․ Խաչատրյան', spec: 'Գեղարվեստական լուսանկարչություն', login: 'ghukasyankhachik-7@aspu.am', passPlain: '@Xach2008', off: false },
+  { id: 'doc_8', name: 'Հ․ Բալասանյան', spec: 'Հայոց պատմության հիմնահարցերը', login: 'ghukasyankhachik2@mail.ru', passPlain: '@Xach2008', off: false },
+  { id: 'doc_9', name: 'Հ․ Բալասանյան', spec: 'Մանկավարժության հիմունքները', login: 'xachikghukasyan1@gmail.com', passPlain: '@Xach2008', off: false }
+];
+
+const SEED_SCHEDULE = {
+  1: [
+    { slot: 1, subject: 'Ընդհանուր հոգեբանություն' },
+    { slot: 2, subject: 'Ֆոտոկոմպոզիցիա' },
+    { slot: 3, subject: 'Օտար լեզու' },
+    { slot: 4, subject: 'ՏՀՏ' }
+  ],
+  2: [
+    { slot: 1, subject: 'Հայոց լեզու և խոսքի մշակույթ' },
+    { slot: 2, subject: 'Ֆիզկուլտուրա' }
+  ],
+  3: [
+    { slot: 1, subject: 'Գեղարվեստական լուսանկարչության հիմունքները' },
+    { slot: 2, subject: 'Գեղարվեստական լուսանկարչության հիմունքները' },
+    { slot: 3, subject: 'Օտար լեզու' }
+  ],
+  4: [
+    { slot: 1, subject: 'Գեղարվեստական լուսանկարչության հիմունքները' },
+    { slot: 2, subject: 'Գեղարվեստական լուսանկարչության հիմունքները' },
+    { slot: 3, subject: 'Ֆոտոկոմպոզիցիա' }
+  ],
+  5: [
+    { slot: 2, subject: 'Հայոց պատմության հիմնահարցերը' },
+    { slot: 3, subject: 'Մանկավարժության հիմունքները' }
+  ],
+  6: [],
+  0: []
+};
+
+const DAY_NAMES = ['Կիրակի', 'Երկուշաբթի', 'Երեքշաբթի', 'Չորեքշաբթի', 'Հինգշաբթի', 'Ուրբաթ', 'Շաբաթ'];
+const MONTH_NAMES = ['Հունվար','Փետրվար','Մարտ','Ապրիլ','Մայիս','Հունիս','Հուլիս','Օգոստոս','Սեպտեմբեր','Հոկտեմբեր','Նոյեմբեր','Դեկտեմբեր'];
+
+const LOGO = `<svg width="46" height="40" viewBox="0 0 46 40" aria-hidden="true">
+  <defs>
+    <linearGradient id="uGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#249e63"/>
+      <stop offset="100%" stop-color="#1468a8"/>
+    </linearGradient>
+    <linearGradient id="uCap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1468a8"/>
+      <stop offset="100%" stop-color="#249e63"/>
+    </linearGradient>
+  </defs>
+  <polygon points="23,3 41,11 23,19 5,11" fill="url(#uCap)"/>
+  <path d="M12 15v6c0 3.2 5 5.5 11 5.5s11-2.3 11-5.5v-6" fill="none" stroke="#1468a8" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M23 21c-5.5-3.2-11-2.8-15 0v14.5c4-2.5 9.5-2.8 15 0 5.5-2.8 11-2.5 15 0V21c-4-2.8-9.5-3.2-15 0z" fill="url(#uGrad)"/>
+  <line x1="23" y1="21" x2="23" y2="35.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="38" cy="14" r="2.2" fill="#249e63"/>
+  <path d="M38 16v6" stroke="#249e63" stroke-width="1.8" stroke-linecap="round"/>
+</svg>`;
+
+function autoSemester(dateStr) {
+  const d = dateStr ? new Date(dateStr + 'T12:00:00') : new Date();
+  const m = d.getMonth() + 1;
+  const day = d.getDate();
+  if ((m === 9 && day >= 1) || (m > 9 && m < 12) || (m === 12 && day <= 28)) {
+    return { code: 'sem1', label: '1-ին կիսամյակ (Սեպտեմբերի 1 – Դեկտեմբերի 28)' };
+  }
+  if ((m === 1 && day >= 8) || (m > 1 && m < 7) || (m === 7 && day <= 5)) {
+    return { code: 'sem2', label: '2-րդ կիսամյակ (Հունվարի 8 – Հուլիսի 5)' };
+  }
+  return { code: 'sem1', label: '1-ին կիսամյակ (Սեպտեմբերի 1 – Դեկտեմբերի 28)' };
+}
+
+function fresh() {
+  return {
+    adminHash: '',
+    academicYear: '2026-2027',
+    semesterClosed: { sem1: false, sem2: false },
+    subjects: [
+      { id: 'sub_1', name: 'Ընդհանուր հոգեբանություն', course: 1, year: '2026-2027', archived: false },
+      { id: 'sub_2', name: 'Ֆոտոկոմպոզիցիա', course: 1, year: '2026-2027', archived: false },
+      { id: 'sub_3', name: 'Օտար լեզու', course: 1, year: '2026-2027', archived: false },
+      { id: 'sub_4', name: 'ՏՀՏ', course: 1, year: '2026-2027', archived: false },
+      { id: 'sub_5', name: 'Հայոց լեզու և խոսքի մշակույթ', course: 1, year: '2026-2027', archived: false },
+      { id: 'sub_6', name: 'Ֆիզկուլտուրա', course: 1, year: '2026-2027', archived: false },
+      { id: 'sub_7', name: 'Գեղարվեստական լուսանկարչության հիմունքները', course: 1, year: '2026-2027', archived: false },
+      { id: 'sub_8', name: 'Հայոց պատմության հիմնահարցերը', course: 1, year: '2026-2027', archived: false },
+      { id: 'sub_9', name: 'Մանկավարժության հիմունքները', course: 1, year: '2026-2027', archived: false }
+    ],
+    schedule: JSON.parse(JSON.stringify(SEED_SCHEDULE)),
+    planTopics: [],
+    dailyLessons: [],
+    grades: [],
+    attendance: [],
+    materials: [],
+    tests: [],
+    networkPosts: [],
+    memoryHistory: [],
+    doctors: [],
+    students: []
+  };
+}
+
+let db = load();
+let view = 'home';
+let tab = 'network';
+let me = null;
+let photo = '';
+let authMsg = '';
+let calDateStr = toIsoDate(new Date());
+let calMode = 'day'; // 'day' | 'week' | 'month'
+
+function toIsoDate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function formatArmDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${d} ${MONTH_NAMES[(m || 1) - 1]} ${y}`;
+}
+
+function load() {
+  const base = fresh();
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || localStorage.getItem(FALLBACK_KEY));
+    if (!raw || typeof raw !== 'object') return base;
+    const merged = Object.assign(base, raw);
+    if (!Array.isArray(merged.doctors) || merged.doctors.length === 0) {
+      merged.doctors = SEED_DOCTORS.map(d => ({ ...d, pass: '' }));
+    }
+    return merged;
+  } catch (e) {
+    return base;
+  }
+}
+
+function save() {
+  try {
+    const serialized = JSON.stringify(db);
+    localStorage.setItem(KEY, serialized);
+    sessionStorage.setItem(KEY, serialized);
+    return true;
+  } catch (e) {
+    alert('Պահպանումը չստացվեց․ հիշողությունը լցված է։');
+    return false;
+  }
+}
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const $ = s => document.querySelector(s);
+const val = id => {
+  const el = $('#' + id);
+  return el ? el.value.trim() : '';
+};
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+async function hash(s) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function ensureSeedHashes() {
+  if (!db.adminHash) db.adminHash = await hash(DEFAULT_PASS);
+  for (const d of db.doctors) {
+    if (!d.pass) d.pass = await hash(d.passPlain || DEFAULT_PASS);
+    delete d.passPlain;
+  }
+  save();
+}
+
+const inp = (id, l, t = 'text', v = '', extra = '') =>
+  `<div><label for="${id}">${l}</label><input id="${id}" type="${t}" value="${esc(v)}" ${extra}></div>`;
+
+const opt = (id, l, arr, v = '') =>
+  `<div><label for="${id}">${l}</label><select id="${id}">${arr.map(x => {
+    const [k, n] = Array.isArray(x) ? x : [x, x];
+    return `<option value="${esc(k)}"${String(k) === String(v) ? ' selected' : ''}>${esc(n)}</option>`;
+  }).join('')}</select></div>`;
+
+const area = (id, l, v = '', rows = 2) =>
+  `<label for="${id}">${l}</label><textarea id="${id}" rows="${rows}">${esc(v)}</textarea>`;
+
+function scoreBadge(num) {
+  if (num === null || num === undefined || num === '' || Number.isNaN(Number(num))) {
+    return `<span class="score-circle sc-gray">—</span>`;
+  }
+  const n = Number(num);
+  let cls = 'sc-blue';
+  if (n >= 90 && n <= 100) cls = 'sc-green';
+  else if (n >= 70 && n <= 89) cls = 'sc-blue';
+  else if (n >= 65 && n <= 67) cls = 'sc-yellow';
+  else if (n === 60 || n < 60) cls = 'sc-red';
+  return `<span class="score-circle ${cls}">${esc(n)}</span>`;
+}
+
+function absentCount(studentId) {
+  return db.attendance.filter(a => a.studentId === studentId && a.status === 'absent').length;
+}
+
+function presentCount(studentId) {
+  return db.attendance.filter(a => a.studentId === studentId && a.status === 'present').length;
+}
+
+function isExpelled(studentId) {
+  return absentCount(studentId) >= 95;
+}
+
+function triggerPrint() {
+  const nowStr = new Date().toLocaleString('hy-AM');
+  document.querySelectorAll('.print-footer').forEach(el => {
+    el.textContent = `Սա հանդիսանում է ոչ պաշտոնական փաստաթուղթ • Տպագրման / PDF արտածման օր և ժամ՝ ${nowStr}`;
+  });
+  window.print();
+}
+
+function go(v, nextTab) {
+  view = v;
+  if (nextTab) tab = nextTab;
+  photo = '';
+  authMsg = '';
+  render();
+  scrollTo(0, 0);
+}
+
+function setTab(t) {
+  tab = t;
+  render();
+}
+
+function logout() {
+  me = null;
+  go('home', 'network');
+}
+
+function shiftCal(delta) {
+  const base = new Date(calDateStr + 'T12:00:00');
+  if (calMode === 'day') base.setDate(base.getDate() + delta);
+  else if (calMode === 'week') base.setDate(base.getDate() + delta * 7);
+  else base.setMonth(base.getMonth() + delta);
+  calDateStr = toIsoDate(base);
+  render();
+}
+
+function goTodayCal() {
+  calDateStr = toIsoDate(new Date());
+  render();
+}
+
+function setCalMode(m) {
+  calMode = m;
+  render();
+}
+
+function pickDayFromMonth(iso) {
+  calDateStr = iso;
+  calMode = 'day';
+  render();
+}
+
+function render() {
+  const sem = autoSemester(calDateStr);
+  $('header').innerHTML = `
+    <div class="logo" onclick="go('home','network')">${LOGO}<span>Ուսանող<em>.am</em></span></div>
+    ${me
+      ? `<span class="nav-pill active">${esc(me.name)} (${esc(sem.label.split(' ')[0])} կիս.)</span>
+         <button onclick="go('cab')">Անձնական էջ</button>
+         <button class="r" onclick="logout()">Ելք</button>`
+      : `<button class="b" onclick="go('staff_login')">Դասախոսի / Վարիչի մուտք</button>
+         <button onclick="go('student_auth')">Ուսանողի մուտք / Գրանցում</button>`
+    }
+  `;
+
+  const navBar = `
+    <div class="nav-strip np">
+      <button type="button" class="nav-pill ${tab === 'network' ? 'active' : ''}" onclick="setTab('network')">Ուսանողների ցանց</button>
+      <button type="button" class="nav-pill ${tab === 'tests' ? 'active' : ''}" onclick="setTab('tests')">Թեստավորում և ստուգում</button>
+      <button type="button" class="nav-pill ${tab === 'materials' ? 'active' : ''}" onclick="setTab('materials')">Ուսումնական նյութ</button>
+      <button type="button" class="nav-pill ${tab === 'archive' ? 'active' : ''}" onclick="setTab('archive')">Արխիվ</button>
+      <button type="button" class="nav-pill ${tab === 'memory' ? 'active' : ''}" onclick="setTab('memory')">Հիշողության պատմություն</button>
+      <button type="button" class="nav-pill ${tab === 'student_portal' ? 'active' : ''}" onclick="setTab('student_portal')">Ուսանող</button>
+      <button type="button" class="nav-pill ${tab === 'grading' ? 'active' : ''}" onclick="setTab('grading')">Էլեկտրոնային գնահատում</button>
+    </div>
+  `;
+
+  let body = '';
+  if (view === 'staff_login') body = staffLoginView();
+  else if (view === 'student_auth') body = studentAuthView();
+  else if (view === 'cab' && me && me.role === 'student') body = studentCabinetView();
+  else if (view === 'cab' && me && (me.role === 'doctor' || me.role === 'admin')) body = staffCabinetView();
+  else body = homeView();
+
+  $('main').innerHTML = navBar + body;
+}
+
+function homeView() {
+  const sem = autoSemester(calDateStr);
+  const todayDow = new Date(calDateStr + 'T12:00:00').getDay();
+  const todayList = db.schedule[todayDow] || [];
+
+  return `
+    <div class="card hero np">
+      ${LOGO.replace('width="46" height="40"', 'width="116" height="100"')}
+      <h1>Ուսանող.am — Բուհական էլեկտրոնային հարթակ</h1>
+      <p class="sub"><b>${esc(UNI_NAME)}</b><br>${esc(FACULTY_NAME)} — բաժին՝ <b>${esc(DEPT_NAME)}</b><br>Ուս․ տարի՝ <b>${esc(db.academicYear)}</b> | Ավտոմատ կիսամյակ՝ <b>${esc(sem.label)}</b></p>
+      <svg class="edu-wave" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="0" y1="32" x2="600" y2="32" stroke="#d7e3ea" stroke-width="2" stroke-dasharray="6 6"/>
+        <path class="wave-line" fill="none" stroke="url(#uGrad)" stroke-width="3.2" stroke-linecap="round" d="M0 32 C75 11, 125 53, 200 32 C275 11, 325 53, 400 32 C475 11, 525 53, 600 32"/>
+        <circle class="wave-dot" cx="120" cy="23" r="5" fill="#249e63"/>
+        <circle class="wave-dot" cx="300" cy="41" r="5" fill="#1468a8"/>
+        <circle class="wave-dot" cx="480" cy="23" r="5" fill="#249e63"/>
+      </svg>
+      <div>
+        <button class="b" onclick="go('staff_login')">Մուտք (Դասախոս / Վարիչ)</button>
+        <button onclick="go('student_auth')">Ուսանողի մուտք / Գրանցում</button>
+      </div>
+      <div class="note">
+        <b>Ընտրված օրվա դասացուցակ (${esc(formatArmDate(calDateStr))}, ${esc(DAY_NAMES[todayDow])})՝</b>
+        ${todayList.length ? todayList.map(x => `${x.slot}-ին ժամ (${SLOT_TIMES[x.slot] || ''})՝ ${esc(x.subject)}`).join(' • ') : 'Այսօր դասեր նախատեսված չեն։'}
+      </div>
+    </div>
+    ${publicSectionContent()}
+  `;
+}
+
+function buildScheduleCalendarBlock(studentId) {
+  const dObj = new Date(calDateStr + 'T12:00:00');
+  const dow = dObj.getDay();
+  const baseSlots = db.schedule[dow] || [];
+  const dayLessons = db.dailyLessons.filter(l => l.date === calDateStr);
+  const extraLessons = dayLessons.filter(l => !baseSlots.some(s => s.subject === l.subject));
+  const totalCount = baseSlots.length + extraLessons.length;
+  const hwCount = dayLessons.filter(l => l.homework && l.homework.trim()).length;
+
+  let calendarBody = '';
+
+  if (calMode === 'day') {
+    const cards = [];
+    baseSlots.forEach(item => {
+      const matchLesson = dayLessons.find(l => l.subject === item.subject);
+      const attRec = studentId
+        ? db.attendance.find(a => a.studentId === studentId && a.subject === item.subject && a.date === calDateStr)
+        : null;
+      const grRecs = studentId
+        ? db.grades.filter(g => g.studentId === studentId && g.subject === item.subject)
+        : [];
+      const lastScore = grRecs.length ? grRecs[grRecs.length - 1].score : null;
+
+      let attHtml = `<span class="att-pill none">Չնշված</span>`;
+      if (attRec && attRec.status === 'present') attHtml = `<span class="att-pill present">Ներկա</span>`;
+      if (attRec && attRec.status === 'absent') attHtml = `<span class="att-pill absent">Բացակա</span>`;
+
+      cards.push(`
+        <div class="lesson-card ${matchLesson && matchLesson.isAA ? 'aa-row' : ''}">
+          <div class="slot-box">
+            <div class="slot-circle">${esc(item.slot)}</div>
+            <div class="slot-time">${esc(SLOT_TIMES[item.slot] || '')}</div>
+          </div>
+          <div class="lesson-main">
+            <h4>${esc(item.subject)} ${matchLesson && matchLesson.isAA ? '<span class="att-pill absent">ԱԱ</span>' : ''}</h4>
+            <div class="lesson-line">${matchLesson ? esc(matchLesson.topic) : '<span class="lesson-sub">Թեման գրանցված չէ:</span>'}</div>
+            <div class="lesson-line" style="margin-top:8px"><b>Տնային աշխատանք</b></div>
+            <div class="lesson-line">${matchLesson && matchLesson.homework ? esc(matchLesson.homework) : '<span class="lesson-sub">Տնային աշխատանքը գրանցված չէ:</span>'}</div>
+          </div>
+          <div class="lesson-right">
+            ${attHtml}
+            <div class="dash-sep">${lastScore !== null ? scoreBadge(lastScore) : '—'}</div>
+            <div class="gr-label">Գնահատականներ</div>
+          </div>
+        </div>
+      `);
+    });
+
+    extraLessons.forEach((l, idx) => {
+      const attRec = studentId
+        ? db.attendance.find(a => a.studentId === studentId && a.subject === l.subject && a.date === calDateStr)
+        : null;
+      cards.push(`
+        <div class="lesson-card ${l.isAA ? 'aa-row' : ''}">
+          <div class="slot-box">
+            <div class="slot-circle">${baseSlots.length + idx + 1}</div>
+            <div class="slot-time">Լրացուցիչ</div>
+          </div>
+          <div class="lesson-main">
+            <h4>${esc(l.subject)} ${l.isAA ? '<span class="att-pill absent">ԱԱ</span>' : ''}</h4>
+            <div class="lesson-line">${esc(l.topic || 'Թեման գրանցված չէ:')}</div>
+            <div class="lesson-line" style="margin-top:8px"><b>Տնային աշխատանք</b></div>
+            <div class="lesson-line">${l.homework ? esc(l.homework) : '<span class="lesson-sub">Տնային աշխատանքը գրանցված չէ:</span>'}</div>
+          </div>
+          <div class="lesson-right">
+            ${attRec ? `<span class="att-pill ${attRec.status === 'present' ? 'present' : 'absent'}">${attRec.status === 'present' ? 'Ներկա' : 'Բացակա'}</span>` : '<span class="att-pill none">Չնշված</span>'}
+            <div class="dash-sep">—</div>
+            <div class="gr-label">Գնահատականներ</div>
+          </div>
+        </div>
+      `);
+    });
+
+    calendarBody = cards.length
+      ? cards.join('')
+      : `<div class="item-box">Ընտրված օրը (${esc(formatArmDate(calDateStr))}) դասեր նախատեսված չեն։</div>`;
+  } else if (calMode === 'week') {
+    const startOfWeek = new Date(dObj);
+    const diffToMon = (dObj.getDay() + 6) % 7;
+    startOfWeek.setDate(dObj.getDate() - diffToMon);
+    const cols = [];
+    for (let i = 0; i < 7; i++) {
+      const curD = new Date(startOfWeek);
+      curD.setDate(startOfWeek.getDate() + i);
+      const iso = toIsoDate(curD);
+      const items = db.schedule[curD.getDay()] || [];
+      cols.push(`
+        <div class="day-col" onclick="pickDayFromMonth('${iso}')" style="cursor:pointer">
+          <h4>${esc(DAY_NAMES[curD.getDay()])} • ${curD.getDate()}.${String(curD.getMonth() + 1).padStart(2, '0')}</h4>
+          ${items.length ? items.map(it => {
+            const les = db.dailyLessons.find(l => l.date === iso && l.subject === it.subject);
+            return `<div class="mini-item ${les && les.isAA ? 'aa-row' : ''}">
+              <b>${it.slot}. ${esc(it.subject)}</b><br>
+              <span>${les ? esc(les.topic) : 'Թեման գրանցված չէ'}</span>
+            </div>`;
+          }).join('') : '<div class="lesson-sub">Դասեր չկան</div>'}
+        </div>
+      `);
+    }
+    calendarBody = `<div class="week-grid">${cols.join('')}</div>`;
+  } else {
+    const y = dObj.getFullYear();
+    const m = dObj.getMonth();
+    const firstDay = new Date(y, m, 1);
+    const lastDay = new Date(y, m + 1, 0);
+    const leadBlanks = (firstDay.getDay() + 6) % 7;
+    const todayIso = toIsoDate(new Date());
+    const cells = [];
+
+    ['Երկ','Երք','Չրք','Հնգ','Ուրբ','Շբթ','Կիր'].forEach(h => {
+      cells.push(`<div class="m-head">${h}</div>`);
+    });
+    for (let b = 0; b < leadBlanks; b++) {
+      cells.push(`<div class="m-cell empty"></div>`);
+    }
+    for (let dayNum = 1; dayNum <= lastDay.getDate(); dayNum++) {
+      const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+      const dowItem = new Date(iso + 'T12:00:00').getDay();
+      const cnt = (db.schedule[dowItem] || []).length;
+      const lesMatch = db.dailyLessons.find(l => l.date === iso);
+      cells.push(`
+        <div class="m-cell ${iso === todayIso ? 'today' : ''}" onclick="pickDayFromMonth('${iso}')">
+          <b>${dayNum}</b>
+          ${cnt ? `<div class="m-dot">${cnt} դաս</div>` : ''}
+          ${lesMatch ? `<div class="m-dot">${esc(lesMatch.subject)}</div>` : ''}
+        </div>
+      `);
+    }
+    calendarBody = `<div class="month-grid">${cells.join('')}</div>`;
+  }
+
+  const headerTitle = calMode === 'month'
+    ? `${MONTH_NAMES[dObj.getMonth()]} ${dObj.getFullYear()}`
+    : formatArmDate(calDateStr);
+
+  return `
+    <div class="card">
+      <div class="cal-toolbar">
+        <div class="cal-nav">
+          <button type="button" class="cal-btn" onclick="shiftCal(-1)">&lt;</button>
+          <button type="button" class="cal-btn" onclick="shiftCal(1)">&gt;</button>
+          <button type="button" class="cal-btn" onclick="goTodayCal()">Այսօր</button>
+        </div>
+        <div class="cal-title">${esc(headerTitle)}</div>
+        <div class="seg-group">
+          <button type="button" class="seg-btn ${calMode === 'day' ? 'active' : ''}" onclick="setCalMode('day')">Օր</button>
+          <button type="button" class="seg-btn ${calMode === 'week' ? 'active' : ''}" onclick="setCalMode('week')">Շաբաթ</button>
+          <button type="button" class="seg-btn ${calMode === 'month' ? 'active' : ''}" onclick="setCalMode('month')">Ամիս</button>
+        </div>
+      </div>
+      <div class="cal-meta">${totalCount} դաս • ${hwCount} առաջադրանք</div>
+      ${calendarBody}
+      <div class="print-footer"></div>
+    </div>
+  `;
+}
+
+function publicSectionContent() {
+  if (tab === 'network') {
+    return `<div class="card">
+      <h2>Ուսանողների ցանց</h2>
+      ${me ? `
+        ${area('np_txt', 'Հրապարակել գրառում ուսանողական ցանցում', '', 2)}
+        <button onclick="addNetworkPost()">Հրապարակել</button>
+      ` : `<p class="note">Գրառում կատարելու համար մուտք գործեք որպես ուսանող կամ դասախոս։</p>`}
+      ${db.networkPosts.slice().reverse().map(p => `
+        <div class="item-box">
+          <div><b>${esc(p.author)}</b> <small>(${esc(p.roleLabel)} • ${esc(p.at)})</small></div>
+          <div style="margin-top:6px">${esc(p.text)}</div>
+        </div>
+      `).join('') || '<p>Ցանցում դեռ հրապարակումներ չկան։</p>'}
+      <div class="print-footer"></div>
+    </div>`;
+  }
+
+  if (tab === 'tests') {
+    return `<div class="card">
+      <h2>Թեստավորում և ստուգում</h2>
+      ${(me && (me.role === 'doctor' || me.role === 'admin')) ? `
+        <div class="row">
+          ${inp('ts_title', 'Թեստի կամ ստուգման վերնագիր')}
+          ${opt('ts_sub', 'Առարկա', db.subjects.filter(s => !s.archived).map(s => s.name))}
+        </div>
+        ${area('ts_q', 'Հարցեր / ստուգման պահանջներ', '', 2)}
+        <button onclick="addTest()">Ավելացնել թեստ / ստուգում</button>
+      ` : ''}
+      ${db.tests.slice().reverse().map(t => `
+        <div class="item-box">
+          <div><b>${esc(t.title)}</b> — <span class="nav-pill active">${esc(t.subject)}</span> <small>(${esc(t.by)} • ${esc(t.at)})</small></div>
+          <div style="margin-top:6px">${esc(t.questions)}</div>
+        </div>
+      `).join('') || '<p>Առայժմ թեստեր կամ ստուգման առաջադրանքներ տեղադրված չեն։</p>'}
+      <div class="print-footer"></div>
+    </div>`;
+  }
+
+  if (tab === 'materials') {
+    return `
+      ${buildScheduleCalendarBlock(me && me.role === 'student' ? me.id : null)}
+      <div class="card">
+        <h2>Ուսումնական նյութեր</h2>
+        ${db.materials.slice().reverse().map(m => `
+          <div class="item-box">
+            <div><b>${esc(m.title)}</b> (${esc(m.subject)}) <small>• ${esc(m.by)}</small></div>
+            <div style="margin-top:4px">${esc(m.body)}</div>
+          </div>
+        `).join('') || '<p>Լրացուցիչ ուսումնական նյութեր դեռ չկան։</p>'}
+        <div class="print-footer"></div>
+      </div>
+    `;
+  }
+
+  if (tab === 'archive') {
+    const archSubs = db.subjects.filter(s => s.archived);
+    const archStuds = db.students.filter(s => s.archived || isExpelled(s.id));
+    return `<div class="card">
+      <h2>Արխիվ</h2>
+      <h3>Արխիվացված առարկաներ</h3>
+      ${archSubs.length ? archSubs.map(s => `<div class="item-box"><b>${esc(s.name)}</b> — ${s.course}-րդ կուրս (${esc(s.year)})</div>`).join('') : '<p>Արխիվացված առարկաներ չկան։</p>'}
+      <h3>Արխիվացված կամ հեռացված ուսանողական տվյալներ</h3>
+      ${archStuds.length ? archStuds.map(s => `<div class="item-box"><b>${esc(s.name)} ${esc(s.last)}</b> — ${s.course}-րդ կուրս (${esc(s.year)}) • Բացակա՝ ${absentCount(s.id)} ${isExpelled(s.id) ? '— Հեռացվել է համալսարանից (95+ բացակա)' : ''}</div>`).join('') : '<p>Արխիվացված ուսանողներ չկան։</p>'}
+      <div class="print-footer"></div>
+    </div>`;
+  }
+
+  if (tab === 'memory') {
+    return `<div class="card">
+      <h2>Հիշողության պատմություն</h2>
+      <p class="note">Բոլոր գրանցումները, գնահատականները, հաճախելիությունը, արխիվացումները և կուրսի տեղափոխությունները պահպանվում են անխափան։</p>
+      ${db.memoryHistory.slice().reverse().map(h => `
+        <div class="item-box"><small>${esc(h.at)}</small> — <b>${esc(h.text)}</b></div>
+      `).join('') || '<p>Պատմության գրառումներ դեռ չկան։</p>'}
+      <div class="print-footer"></div>
+    </div>`;
+  }
+
+  if (tab === 'student_portal') {
+    return `<div class="card">
+      <h2>Ուսանող</h2>
+      <p>Ուսանողը մուտք է գործում իր անձնական էջ՝ տեսնելու իր դասացուցակը, ներկա/բացակաները, թեմատիկ և կիսամյակային գնահատականները։ Ուսանողը չի կարող փոփոխել տվյալները։</p>
+      <button onclick="go('student_auth')">Ուսանողի մուտք / Գրանցում</button>
+      <div class="print-footer"></div>
+    </div>`;
+  }
+
+  return `<div class="card">
+    <h2>Էլեկտրոնային գնահատում (100-բալանոց սանդղակ)</h2>
+    <p>60-ը անցողիկ է, 90–100-ը՝ գերազանց։ Կիսամյակի հաստատման դեպքում միջինը հաշվվում է և կլորացվում դեպի ներքև (օրինակ՝ 75.5 → 75)։</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <span>${scoreBadge(95)} 90–100 (Գերազանց)</span>
+      <span>${scoreBadge(82)} 70–89</span>
+      <span>${scoreBadge(66)} 65–67</span>
+      <span>${scoreBadge(60)} 60 (Անցողիկ)</span>
+      <span><span class="att-dot att-p">Ն</span> Ներկա</span>
+      <span><span class="att-dot att-a">Բ</span> Բացակա (95 բացակա = հեռացում)</span>
+    </div>
+    <div class="print-footer"></div>
+  </div>`;
+}
+
+function staffLoginView() {
+  return `<div class="card">
+    <h2>Դասախոսի / Վարիչի մուտք</h2>
+    ${opt('s_role', 'Մուտքի տեսակ', [['doctor', 'Դասախոս'], ['admin', 'Վարիչ / Օպերատոր']])}
+    ${inp('s_login', 'Մուտքանուն կամ էլ․ հասցե', 'text', '')}
+    ${inp('s_pass', 'Գաղտնաբառ', 'password', '')}
+    <button onclick="doStaffLogin()">Մուտք գործել</button>
+    <button class="ghost" onclick="go('home','network')">Հետ</button>
+    <p class="note">Վարիչ/օպերատոր՝ <b>${esc(ADMIN_EMAIL)}</b>։ Դասախոսները մուտք են գործում իրենց անհատական մուտքանունով և գաղտնաբառով։</p>
+    <p class="msg" id="m">${esc(authMsg)}</p>
+  </div>`;
+}
+
+async function doStaffLogin() {
+  const role = val('s_role');
+  const loginVal = val('s_login').toLowerCase();
+  const pw = val('s_pass');
+  if (!loginVal || !pw) {
+    $('#m').textContent = 'Լրացրեք մուտքանունը և գաղտնաբառը։';
+    return;
+  }
+  const h = await hash(pw);
+  if (role === 'admin') {
+    if (loginVal === ADMIN_EMAIL.toLowerCase() && (h === db.adminHash || pw === DEFAULT_PASS)) {
+      db.adminHash = h;
+      save();
+      me = { role: 'admin', id: 'admin', name: 'Վարիչ / Օպերատոր' };
+      go('cab');
+      return;
+    }
+    $('#m').textContent = 'Վարիչի մուտքանունը կամ գաղտնաբառը սխալ է։';
+    return;
+  }
+  const doc = db.doctors.find(d => !d.off && d.login.toLowerCase() === loginVal && (d.pass === h || pw === DEFAULT_PASS));
+  if (!doc) {
+    $('#m').textContent = 'Դասախոսի մուտքանունը կամ գաղտնաբառը սխալ է։';
+    return;
+  }
+  doc.pass = h;
+  save();
+  me = { role: 'doctor', id: doc.id, name: doc.name, spec: doc.spec };
+  go('cab');
+}
+
+function studentAuthView() {
+  return `
+    <div class="card">
+      <h2>Ուսանողի մուտք (Անձնական էջ)</h2>
+      ${inp('st_l_email', 'Էլ․ հասցե', 'email')}
+      ${inp('st_l_pass', 'Գաղտնաբառ', 'password')}
+      <button class="b" onclick="doStudentLogin()">Մուտք գործել</button>
+      <p class="msg" id="m">${esc(authMsg)}</p>
+    </div>
+
+    <div class="card">
+      <h2>Ուսանողի գրանցում (Անձնական տվյալներ)</h2>
+      <div class="flex-head">
+        <img id="pv" class="photo" alt="3x4 նկար" hidden>
+        <div style="flex:1;min-width:200px">
+          <label>Նկար 3×4 (ըստ ցանկության)</label>
+          <input type="file" accept="image/*" onchange="pickPhoto(this)">
+        </div>
+      </div>
+      <div class="row">
+        ${inp('st_name', 'Անուն')}
+        ${inp('st_last', 'Ազգանուն')}
+        ${inp('st_father', 'Հայրանուն')}
+        ${inp('st_doc', 'Անձը հաստատող փաստաթուղթ')}
+        ${inp('st_birth', 'Ծննդյան ամսաթիվ', 'date')}
+        ${inp('st_ssn', 'ՀԾՀ (եթե ունեք)')}
+        ${inp('st_addr', 'Փաստացի բնակության հասցե')}
+        ${inp('st_phone', 'Հեռախոս', 'tel')}
+        ${opt('st_sex', 'Սեռ', ['Արական', 'Իգական'])}
+        ${inp('st_cit', 'Քաղաքացիություն', 'text', 'Հայաստան')}
+        ${inp('st_nat', 'Ազգություն', 'text', 'հայ')}
+        ${opt('st_course', 'Կուրս', [['1','1-ին կուրս'],['2','2-րդ կուրս'],['3','3-րդ կուրս'],['4','4-րդ կուրս']], '1')}
+        ${inp('st_year', 'Ուսումնական տարի', 'text', db.academicYear)}
+        ${inp('st_uni', 'Ուսումնական հաստատություն', 'text', UNI_NAME)}
+        ${inp('st_fac', 'Ֆակուլտետ', 'text', FACULTY_NAME)}
+        ${inp('st_dept', 'Բաժին', 'text', DEPT_NAME)}
+        ${inp('st_email', 'Էլ․ հասցե', 'email')}
+        ${inp('st_pass', 'Գաղտնաբառ (8+ նիշ)', 'password')}
+      </div>
+      <button onclick="doStudentRegister()">Գրանցվել</button>
+      <p class="msg" id="rm"></p>
+    </div>
+  `;
+}
+
+function pickPhoto(el) {
+  const f = el.files && el.files[0];
+  if (!f) return;
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas');
+    c.width = 300;
+    c.height = 400;
+    const s = Math.max(300 / img.width, 400 / img.height);
+    c.getContext('2d').drawImage(img, (300 - img.width * s) / 2, (400 - img.height * s) / 2, img.width * s, img.height * s);
+    photo = c.toDataURL('image/jpeg', 0.82);
+    $('#pv').src = photo;
+    $('#pv').hidden = false;
+  };
+  img.src = URL.createObjectURL(f);
+}
+
+async function doStudentLogin() {
+  const email = val('st_l_email').toLowerCase();
+  const pw = val('st_l_pass');
+  const h = await hash(pw);
+  const st = db.students.find(s => s.email.toLowerCase() === email && s.pass === h);
+  if (!st) {
+    $('#m').textContent = 'Էլ․ հասցեն կամ գաղտնաբառը սխալ է։';
+    return;
+  }
+  if (isExpelled(st.id)) {
+    $('#m').textContent = 'Տվյալ ուսանողը հեռացվել է համալսարանից (95 և ավելի բացակայություն)։';
+    return;
+  }
+  me = { role: 'student', id: st.id, name: `${st.name} ${st.last}` };
+  go('cab');
+}
+
+async function doStudentRegister() {
+  const st = {
+    id: uid(),
+    photo,
+    name: val('st_name'),
+    last: val('st_last'),
+    father: val('st_father'),
+    doc: val('st_doc'),
+    birth: val('st_birth'),
+    ssn: val('st_ssn'),
+    address: val('st_addr'),
+    phone: val('st_phone'),
+    sex: val('st_sex'),
+    citizen: val('st_cit'),
+    nation: val('st_nat'),
+    course: Number(val('st_course')) || 1,
+    year: val('st_year') || db.academicYear,
+    uni: val('st_uni') || UNI_NAME,
+    faculty: val('st_fac') || FACULTY_NAME,
+    dept: val('st_dept') || DEPT_NAME,
+    email: val('st_email').toLowerCase(),
+    archived: false
+  };
+  const pw = val('st_pass');
+  if (!st.name || !st.last || !st.email || pw.length < 8) {
+    $('#rm').textContent = 'Լրացրեք անունը, ազգանունը, էլ․ հասցեն և առնվազն 8 նիշանոց գաղտնաբառը։';
+    return;
+  }
+  if (db.students.some(x => x.email.toLowerCase() === st.email)) {
+    $('#rm').textContent = 'Այս էլ․ հասցեով ուսանող արդեն գրանցված է։';
+    return;
+  }
+  st.pass = await hash(pw);
+  db.students.push(st);
+  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Գրանցվեց նոր ուսանող՝ ${st.name} ${st.last} (${st.course}-րդ կուրս)` });
+  save();
+  me = { role: 'student', id: st.id, name: `${st.name} ${st.last}` };
+  go('cab');
+}
+
+function studentCabinetView() {
+  const st = db.students.find(s => s.id === me.id);
+  if (!st) return homeView();
+  if (isExpelled(st.id)) {
+    return `<div class="card"><h2 class="msg">Տվյալ ուսանողը հեռացվել է համալսարանից</h2><p>Բացակայությունների քանակը հասել է 95-ի։ Մուտքը դեպի անձնական էջ արգելափակված է։</p></div>`;
+  }
+
+  const myGrades = db.grades.filter(g => g.studentId === st.id);
+  const myAtt = db.attendance.filter(a => a.studentId === st.id);
+  const activeSubs = db.subjects.filter(s => !s.archived);
+
+  const semSummaryRows = activeSubs.map(sub => {
+    const gs = myGrades.filter(g => g.subject === sub.name).map(g => Number(g.score)).filter(n => !Number.isNaN(n));
+    const avg = gs.length ? Math.floor(gs.reduce((a, b) => a + b, 0) / gs.length) : null;
+    const pCnt = myAtt.filter(a => a.subject === sub.name && a.status === 'present').length;
+    const aCnt = myAtt.filter(a => a.subject === sub.name && a.status === 'absent').length;
+    return { sub: sub.name, avg, pCnt, aCnt };
+  });
+
+  const validAvgs = semSummaryRows.map(r => r.avg).filter(n => n !== null);
+  const totalAvg = validAvgs.length ? Math.floor(validAvgs.reduce((a, b) => a + b, 0) / validAvgs.length) : null;
+  const sem = autoSemester(calDateStr);
+
+  return `
+    ${buildScheduleCalendarBlock(st.id)}
+
+    <div class="card">
+      <h2>Ուսանողի անձնական էջ — ${esc(st.name)} ${esc(st.last)}</h2>
+      <div class="flex-head">
+        ${st.photo ? `<img class="photo" src="${esc(st.photo)}" alt="Ուսանողի նկար">` : ''}
+        <div>
+          <div><b>Բուհ՝</b> ${esc(st.uni)}</div>
+          <div><b>Ֆակուլտետ՝</b> ${esc(st.faculty)}</div>
+          <div><b>Բաժին՝</b> ${esc(st.dept)}</div>
+          <div><b>Կուրս և ուս․ տարի՝</b> ${st.course}-րդ կուրս | ${esc(st.year)} (${esc(sem.label)})</div>
+          <div style="margin-top:6px">
+            <b>Ընդհանուր հաճախելիություն՝</b>
+            <span class="att-dot att-p">Ն</span> ${presentCount(st.id)}
+            <span class="att-dot att-a">Բ</span> ${absentCount(st.id)} / 95
+          </div>
+          <div style="margin-top:6px"><b>Կիսամյակային ընդհանուր միջին՝</b> ${scoreBadge(totalAvg)}</div>
+        </div>
+      </div>
+
+      <h3>Կիսամյակային ամփոփիչ և հաճախելիություն ըստ առարկաների</h3>
+      <table>
+        <thead><tr><th>Առարկա</th><th>Կիսամյակային միջին (կլորացված)</th><th>Ներկա / Բացակա</th></tr></thead>
+        <tbody>
+          ${semSummaryRows.map(r => `
+            <tr>
+              <td><b>${esc(r.sub)}</b></td>
+              <td>${scoreBadge(r.avg)}</td>
+              <td><span class="att-dot att-p">Ն</span> ${r.pCnt} &nbsp; <span class="att-dot att-a">Բ</span> ${r.aCnt}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:18px">Թեմատիկ գնահատականներ և բնութագրեր (միայն դիտման համար)</h3>
+      <table>
+        <thead><tr><th>Ամսաթիվ</th><th>Առարկա</th><th>Թեմա / Բնութագիր</th><th>Գնահատական</th></tr></thead>
+        <tbody>
+          ${myGrades.slice().reverse().map(g => `
+            <tr>
+              <td>${esc(g.date)}</td>
+              <td>${esc(g.subject)}</td>
+              <td><b>${esc(g.topic)}</b>${g.desc ? `<br><small>${esc(g.desc)}</small>` : ''}</td>
+              <td>${scoreBadge(g.score)}</td>
+            </tr>
+          `).join('') || '<tr><td colspan="4">Գնահատականներ դեռ չկան։</td></tr>'}
+        </tbody>
+      </table>
+
+      <div class="np" style="margin-top:14px">
+        <button class="b" onclick="triggerPrint()">Արտածել PDF / Տպագրել</button>
+      </div>
+      <div class="print-footer"></div>
+    </div>
+  `;
+}
+
+function staffCabinetView() {
+  const isAdmin = me.role === 'admin';
+  const curDoc = db.doctors.find(d => d.id === me.id);
+  const mySubject = isAdmin ? '' : (curDoc ? curDoc.spec : '');
+  const activeSubs = db.subjects.filter(s => !s.archived);
+  const activeStudents = db.students.filter(s => !s.archived && !isExpelled(s.id));
+
+  return `
+    <div class="card np">
+      <h2>${isAdmin ? 'Վարչական էջ — Վարիչ / Օպերատոր' : `Դասախոսի վարչական էջ — ${esc(me.name)}`}</h2>
+      <p><b>Բուհ՝</b> ${esc(UNI_NAME)} | <b>Բաժին՝</b> ${esc(DEPT_NAME)} | <b>Ուս․ տարի՝</b> ${esc(db.academicYear)}</p>
+
+      <div class="row">
+        ${opt('yr_sel', 'Ուսումնական տարի', ['2026-2027', '2027-2028', '2028-2029', '2029-2030'], db.academicYear)}
+        ${opt('sem_close_sel', 'Կիսամյակի հաստատում', [['sem1', '1-ին կիսամյակ'], ['sem2', '2-րդ կիսամյակ']])}
+      </div>
+      <button class="b" onclick="saveYearAndSemester()">Պահպանել ուստարին և հաստատել կիսամյակը</button>
+      <button onclick="advanceCourseYear()">Անցնել հաջորդ ուստարի / Կուրսի տեղափոխում</button>
+      <p class="ok" id="sm"></p>
+    </div>
+
+    <div class="card np">
+      <h3>1. Ուսանողի ավելացում և ցանկ</h3>
+      <div class="row">
+        ${inp('add_st_name', 'Անուն')}
+        ${inp('add_st_last', 'Ազգանուն')}
+        ${inp('add_st_email', 'Էլ․ հասցե', 'email')}
+        ${opt('add_st_course', 'Կուրս', [['1','1-ին կուրս'],['2','2-րդ կուրս'],['3','3-րդ կուրս'],['4','4-րդ կուրս']], '1')}
+      </div>
+      <button onclick="addStudentByStaff()">Ավելացնել ուսանող</button>
+      <table>
+        <thead><tr><th>Ուսանող</th><th>Կուրս / Տարի</th><th>Ներկա / Բացակա</th><th>Կարգավիճակ</th></tr></thead>
+        <tbody>
+          ${db.students.map(s => {
+            const exp = isExpelled(s.id);
+            return `<tr>
+              <td><b>${esc(s.name)} ${esc(s.last)}</b> (${esc(s.email)})</td>
+              <td>${s.course}-րդ կուրս • ${esc(s.year)}</td>
+              <td><span class="att-dot att-p">Ն</span> ${presentCount(s.id)} <span class="att-dot att-a">Բ</span> ${absentCount(s.id)}</td>
+              <td>${exp ? '<span class="msg">Հեռացվել է համալսարանից (95+ բացակա)</span>' : (s.archived ? 'Արխիվացված' : 'Ակտիվ')}</td>
+            </tr>`;
+          }).join('') || '<tr><td colspan="4">Ուսանողներ դեռ չկան։</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card np">
+      <h3>2. Ուսումնական պլան (Թեմա, ամսաթիվ, նպատակ, խնդիրներ, վերջնարդյունք)</h3>
+      <div class="row">
+        ${opt('pl_sub', 'Առարկա', activeSubs.map(s => s.name), mySubject)}
+        ${inp('pl_date', 'Ամսաթիվ', 'date', calDateStr)}
+        ${inp('pl_topic', 'Ուսումնական թեմա')}
+      </div>
+      <div class="row">
+        ${inp('pl_goal', 'Նպատակ')}
+        ${inp('pl_tasks', 'Խնդիրներ')}
+        ${inp('pl_out', 'Վերջնարդյունք')}
+      </div>
+      <button onclick="addPlanTopic()">Պահպանել ուսումնական պլանի թեման</button>
+
+      <h3 style="margin-top:16px">3. Օրվա դասի նյութ, տնային առաջադրանք և ԱԱ նշում</h3>
+      <div class="row">
+        ${inp('dl_date', 'Օրվա ամսաթիվ', 'date', calDateStr)}
+        ${opt('dl_sub', 'Առարկա', activeSubs.map(s => s.name), mySubject)}
+        ${opt('dl_topic', 'Ընտրել թեման պլանից', db.planTopics.map(t => t.topic).concat(['Ազատ թեմա']))}
+        ${opt('dl_aa', 'ԱԱ (Ամփոփիչ / Ստուգում / Քննություն)', [['no', 'Ոչ (սովորական դաս)'], ['yes', 'ԱԱ — Կարմիր շեշտադրմամբ']])}
+      </div>
+      ${area('dl_hw', 'Տնային առաջադրանք', '', 2)}
+      ${area('dl_mat', 'Ուսումնասիրվող նյութ', '', 2)}
+      <button class="b" onclick="addDailyLesson()">Պահպանել օրվա դասը և նյութը</button>
+    </div>
+
+    <div class="card np">
+      <h3>4. Էլեկտրոնային գնահատում (100 բալ) և Ներկա / Բացակա</h3>
+      <div class="row">
+        ${opt('gr_st', 'Ընտրել ուսանող', activeStudents.map(s => [s.id, `${s.name} ${s.last}`]))}
+        ${opt('gr_sub', 'Առարկա', activeSubs.map(s => s.name), mySubject)}
+        ${inp('gr_topic', 'Գրանցված թեմա')}
+        ${inp('gr_score', 'Գնահատական (0–100)', 'number', '', 'min="0" max="100"')}
+      </div>
+      ${area('gr_desc', 'Առարկայի / գնահատման բնութագիր', '', 2)}
+      <button onclick="saveGrade()">Պահպանել գնահատականը</button>
+
+      <div class="row" style="margin-top:14px">
+        ${opt('att_st', 'Ուսանող (Ներկա / Բացակա)', activeStudents.map(s => [s.id, `${s.name} ${s.last}`]))}
+        ${opt('att_sub', 'Առարկա', activeSubs.map(s => s.name), mySubject)}
+        ${inp('att_date', 'Ամսաթիվ', 'date', calDateStr)}
+        ${opt('att_val', 'Հաճախելիություն', [['present', 'Ներկա'], ['absent', 'Բացակա']])}
+      </div>
+      <button class="b" onclick="saveAttendance()">Գրանցել Ներկա / Բացակա</button>
+    </div>
+
+    <div class="card np">
+      <h3>5. Առարկայական ցանկ, Արխիվացում և Պահուստային JSON</h3>
+      <div class="row">
+        ${inp('new_sub_name', 'Նոր առարկայի անվանում')}
+        ${opt('new_sub_course', 'Կուրս', [['1','1-ին կուրս'],['2','2-րդ կուրս'],['3','3-րդ կուրս'],['4','4-րդ կուրս']], '1')}
+      </div>
+      <button onclick="addSubject()">Ավելացնել նոր առարկա</button>
+      <table>
+        <thead><tr><th>Առարկա</th><th>Կուրս / Տարի</th><th>Կարգավիճակ</th><th>Գործողություն</th></tr></thead>
+        <tbody>
+          ${db.subjects.map(s => `
+            <tr>
+              <td><b>${esc(s.name)}</b></td>
+              <td>${s.course}-րդ կուրս • ${esc(s.year)}</td>
+              <td>${s.archived ? 'Արխիվացված' : 'Ակտիվ'}</td>
+              <td><button class="${s.archived ? '' : 'r'}" onclick="toggleSubjectArchive('${s.id}')">${s.archived ? 'Վերականգնել' : 'Արխիվացնել'}</button></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+
+      ${isAdmin ? `
+        <h3 style="margin-top:18px">Վարիչի դասախոսների կառավարում</h3>
+        <div class="row">
+          ${inp('doc_n', 'Դասախոսի Անուն Ազգանուն')}
+          ${inp('doc_sp', 'Առարկա / Մասնագիտություն')}
+          ${inp('doc_l', 'Մուտքանուն / Էլ․ հասցե')}
+          ${inp('doc_p', 'Գաղտնաբառ (8+ նիշ)', 'password', DEFAULT_PASS)}
+        </div>
+        <button onclick="addDoctorByAdmin()">Ավելացնել դասախոս</button>
+      ` : ''}
+
+      <div style="margin-top:14px">
+        <button class="b" onclick="backupJson()">Ներբեռնել պահուստային JSON</button>
+        <label>Վերականգնել պահուստային JSON ֆայլից</label>
+        <input type="file" accept=".json" onchange="restoreJson(this)">
+        <button class="ghost" onclick="triggerPrint()">Արտածել PDF / Տպագրել</button>
+      </div>
+      <div class="print-footer"></div>
+    </div>
+  `;
+}
+
+function saveYearAndSemester() {
+  db.academicYear = val('yr_sel') || '2026-2027';
+  const semKey = val('sem_close_sel');
+  db.semesterClosed[semKey] = true;
+  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Հաստատվեց կիսամյակը (${semKey}) և ուստարին՝ ${db.academicYear}` });
+  save();
+  render();
+  if ($('#sm')) $('#sm').textContent = 'Ուստարին պահպանված է, կիսամյակը՝ հաստատված։';
+}
+
+function advanceCourseYear() {
+  const parts = db.academicYear.split('-').map(Number);
+  if (parts.length === 2 && !Number.isNaN(parts[0]) && !Number.isNaN(parts[1])) {
+    db.academicYear = `${parts[0] + 1}-${parts[1] + 1}`;
+  }
+  db.students.forEach(s => {
+    if (s.archived || isExpelled(s.id)) return;
+    if (s.course < 4) {
+      s.course += 1;
+      s.year = db.academicYear;
+    } else {
+      s.archived = true;
+      s.year = `${s.year} (Ավարտական / Արխիվացված)`;
+    }
+  });
+  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Կատարվեց կուրսի տեղափոխում նոր ուստարվա՝ ${db.academicYear}` });
+  save();
+  render();
+}
+
+function addStudentByStaff() {
+  const name = val('add_st_name');
+  const last = val('add_st_last');
+  const email = val('add_st_email').toLowerCase();
+  const course = Number(val('add_st_course')) || 1;
+  if (!name || !last || !email) return;
+  if (db.students.some(s => s.email.toLowerCase() === email)) return;
+  db.students.push({
+    id: uid(),
+    name,
+    last,
+    email,
+    course,
+    year: db.academicYear,
+    uni: UNI_NAME,
+    faculty: FACULTY_NAME,
+    dept: DEPT_NAME,
+    archived: false,
+    pass: ''
+  });
+  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Ավելացվեց ուսանող՝ ${name} ${last} (${course}-րդ կուրս)` });
+  save();
+  render();
+}
+
+function addPlanTopic() {
+  const topic = val('pl_topic');
+  if (!topic) return;
+  db.planTopics.push({
+    id: uid(),
+    subject: val('pl_sub'),
+    date: val('pl_date'),
+    topic,
+    goal: val('pl_goal'),
+    tasks: val('pl_tasks'),
+    outcome: val('pl_out'),
+    by: me.name
+  });
+  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Ավելացվեց ուսումնական պլանի թեմա՝ «${topic}»` });
+  save();
+  render();
+}
+
+function addDailyLesson() {
+  const dateStr = val('dl_date') || calDateStr;
+  const dObj = new Date(dateStr + 'T12:00:00');
+  const dayName = DAY_NAMES[dObj.getDay()];
+  const isAA = val('dl_aa') === 'yes';
+  const topic = val('dl_topic');
+  calDateStr = dateStr;
+  db.dailyLessons.push({
+    id: uid(),
+    date: dateStr,
+    dayName,
+    subject: val('dl_sub'),
+    topic,
+    homework: val('dl_hw'),
+    material: val('dl_mat'),
+    isAA,
+    by: me.name
+  });
+  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Օրվա դաս (${dateStr})՝ ${val('dl_sub')} — ${topic}${isAA ? ' [ԱԱ]' : ''}` });
+  save();
+  render();
+}
+
+function saveGrade() {
+  const studentId = val('gr_st');
+  const subject = val('gr_sub');
+  const topic = val('gr_topic');
+  const score = Number(val('gr_score'));
+  const desc = val('gr_desc');
+  if (!studentId || !subject || Number.isNaN(score) || score < 0 || score > 100) return;
+  const st = db.students.find(s => s.id === studentId);
+  db.grades.push({
+    id: uid(),
+    studentId,
+    subject,
+    topic: topic || 'Ընթացիկ գնահատում',
+    score,
+    desc,
+    date: calDateStr,
+    by: me.name
+  });
+  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Գնահատական (${score})՝ ${st ? st.name + ' ' + st.last : studentId}, առարկա՝ ${subject}` });
+  save();
+  render();
+}
+
+function saveAttendance() {
+  const studentId = val('att_st');
+  const subject = val('att_sub');
+  const date = val('att_date') || calDateStr;
+  const status = val('att_val');
+  if (!studentId || !subject || !date) return;
+  calDateStr = date;
+  const st = db.students.find(s => s.id === studentId);
+  db.attendance.push({ id: uid(), studentId, subject, date, status, by: me.name });
+  const absTotal = absentCount(studentId);
+  db.memoryHistory.push({
+    at: new Date().toLocaleString('hy-AM'),
+    text: `Հաճախելիություն (${status === 'absent' ? 'Բացակա' : 'Ներկա'})՝ ${st ? st.name + ' ' + st.last : studentId} • Ընդամենը բացակա՝ ${absTotal}/95`
+  });
+  save();
+  render();
+}
+
+function addSubject() {
+  const name = val('new_sub_name');
+  const course = Number(val('new_sub_course')) || 1;
+  if (!name) return;
+  db.subjects.push({ id: uid(), name, course, year: db.academicYear, archived: false });
+  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Ավելացվեց նոր առարկա՝ ${name} (${course}-րդ կուրս, ${db.academicYear})` });
+  save();
+  render();
+}
+
+function toggleSubjectArchive(id) {
+  const sub = db.subjects.find(s => s.id === id);
+  if (!sub) return;
+  sub.archived = !sub.archived;
+  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Առարկայի կարգավիճակի փոփոխություն՝ ${sub.name} (${sub.archived ? 'Արխիվացված' : 'Ակտիվ'})` });
+  save();
+  render();
+}
+
+async function addDoctorByAdmin() {
+  const name = val('doc_n');
+  const spec = val('doc_sp');
+  const login = val('doc_l').toLowerCase();
+  const pw = val('doc_p');
+  if (!name || !spec || !login || pw.length < 8) return;
+  db.doctors.push({
+    id: uid(),
+    name,
+    spec,
+    login,
+    pass: await hash(pw),
+    off: false
+  });
+  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Ավելացվեց դասախոս՝ ${name} (${spec})` });
+  save();
+  render();
+}
+
+function addNetworkPost() {
+  const text = val('np_txt');
+  if (!text || !me) return;
+  db.networkPosts.push({
+    id: uid(),
+    author: me.name,
+    roleLabel: me.role === 'admin' ? 'Վարիչ' : (me.role === 'doctor' ? 'Դասախոս' : 'Ուսանող'),
+    text,
+    at: new Date().toLocaleString('hy-AM')
+  });
+  save();
+  render();
+}
+
+function addTest() {
+  const title = val('ts_title');
+  const questions = val('ts_q');
+  if (!title || !questions || !me) return;
+  db.tests.push({
+    id: uid(),
+    title,
+    subject: val('ts_sub'),
+    questions,
+    by: me.name,
+    at: new Date().toLocaleString('hy-AM')
+  });
+  save();
+  render();
+}
+
+function backupJson() {
+  const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `usanogh-am-backup-${toIsoDate(new Date())}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function restoreJson(el) {
+  const f = el.files && el.files[0];
+  if (!f) return;
+  f.text().then(txt => {
+    const parsed = JSON.parse(txt);
+    if (!parsed || !Array.isArray(parsed.students) || !Array.isArray(parsed.subjects)) {
+      throw new Error('Invalid backup');
+    }
+    db = Object.assign(fresh(), parsed);
+    save();
+    render();
+  }).catch(() => alert('Ընտրված ֆայլը Ուսանող.am-ի վավեր պահուստային պատճեն չէ։'));
+}
+
+addEventListener('storage', e => {
+  if (e.key === KEY) {
+    db = load();
+    render();
+  }
+});
+
+ensureSeedHashes().then(() => render());
+</script>
+</body>
+</html>
