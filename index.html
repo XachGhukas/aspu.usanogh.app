@@ -3,22 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ուսանող.am — Բուհական հարթակ</title>
+<title>Ուսանող.am — Համալսարանական էլեկտրոնային հարթակ</title>
 <style>
 :root{
-  --g:#249e63;
-  --g2:#197849;
-  --b:#1468a8;
-  --b2:#0d4775;
+  --g:#1e8a55;
+  --g2:#166b41;
+  --b:#0f4c81;
+  --b2:#0a355c;
   --teal:#1c6e64;
-  --ink:#1b3140;
-  --muted:#657b8a;
-  --bg:#f3f7f9;
+  --ink:#1a2b38;
+  --muted:#5c7080;
+  --bg:#f4f7fa;
   --card:#ffffff;
-  --line:#d7e3ea;
+  --line:#d2dfe8;
   --red:#c93b3b;
-  --yellow:#f4c430;
-  --soft:#eaf3f8;
+  --soft:#eaf2f8;
 }
 *{box-sizing:border-box}
 body{
@@ -32,19 +31,19 @@ header{
   gap:10px;
   align-items:center;
   flex-wrap:wrap;
-  padding:11px 4vw;
+  padding:12px 4vw;
   background:var(--card);
-  border-bottom:3px solid var(--g);
-  box-shadow:0 2px 10px rgba(27,49,64,.05);
+  border-bottom:3px solid var(--b);
+  box-shadow:0 2px 10px rgba(15,76,129,.06);
   position:sticky;
   top:0;
-  z-index:25;
+  z-index:30;
 }
 .logo{
   display:flex;
   align-items:center;
   gap:10px;
-  font-size:24px;
+  font-size:23px;
   font-weight:800;
   color:var(--b);
   margin-right:auto;
@@ -74,14 +73,14 @@ header{
   color:#fff;
   border-color:var(--b);
 }
-main{max-width:1020px;margin:20px auto;padding:0 14px 48px}
+main{max-width:1060px;margin:20px auto;padding:0 14px 48px}
 .card{
   background:var(--card);
   border:1px solid var(--line);
   border-radius:8px;
   padding:20px;
   margin-bottom:16px;
-  box-shadow:0 3px 14px rgba(27,49,64,.04);
+  box-shadow:0 3px 14px rgba(15,76,129,.04);
 }
 h1,h2,h3{margin:0 0 12px;line-height:1.3}
 h2{
@@ -117,22 +116,63 @@ button.b{background:var(--b)}
 button.r{background:var(--red)}
 button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);margin:6px 6px 0 0}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px}
-.hero{text-align:center;padding:28px 20px}
-.hero p.sub{color:var(--muted);max-width:680px;margin:0 auto 14px}
-.edu-wave{width:100%;height:64px;margin:8px 0 14px;overflow:visible}
-.edu-wave .wave-line{
-  stroke-dasharray:840;
-  animation:eduFlow 4.2s linear infinite;
+.hero{text-align:center;padding:34px 22px}
+.hero h1{color:var(--b2);font-size:28px;margin-top:8px}
+.hero p.sub{color:var(--muted);max-width:760px;margin:10px auto 18px;font-size:15px}
+.meta-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:10px;
+  text-align:left;
+  margin:18px 0;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#f9fcff;
 }
-.edu-wave .wave-dot{
-  animation:eduPulse 2.4s ease-in-out infinite;
-  transform-box:fill-box;
-  transform-origin:center;
-}
-@keyframes eduFlow{from{stroke-dashoffset:840}to{stroke-dashoffset:-840}}
-@keyframes eduPulse{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.25);opacity:.65}}
+.meta-item{font-size:13.5px}
+.meta-item b{color:var(--b2);display:block;font-size:12px;text-transform:uppercase;letter-spacing:.3px}
 
-/* Օրացուցային դասացուցակի ոճը */
+/* ԱԻ անիմացիա */
+.ai-loader{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:20px;
+  margin:12px 0;
+  border:1px solid var(--b);
+  background:var(--soft);
+  border-radius:8px;
+  font-weight:700;
+  color:var(--b2);
+}
+.ai-spinner{
+  width:24px;
+  height:24px;
+  border:3px solid #cbd5e1;
+  border-top-color:var(--b);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* A4 թեստի թերթ */
+.a4-sheet{
+  background:#fff;
+  border:1px solid #94a3b8;
+  padding:24px 28px;
+  margin:16px 0;
+  border-radius:4px;
+  page-break-after:always;
+}
+.a4-sheet:last-child{page-break-after:auto}
+.a4-header{text-align:center;border-bottom:2px solid #1e293b;padding-bottom:10px;margin-bottom:16px}
+.a4-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:13px;margin-bottom:16px}
+.a4-q{margin-bottom:14px;padding-bottom:8px;border-bottom:1px dashed #cbd5e1}
+.write-lines{height:24px;border-bottom:1px solid #64748b;margin-top:8px}
+
+/* Օրացուցային դասացուցակ */
 .cal-toolbar{
   display:flex;
   align-items:center;
@@ -143,35 +183,12 @@ button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);margi
   border-bottom:1px solid var(--line);
 }
 .cal-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.cal-btn{
-  background:#fff;
-  color:var(--ink);
-  border:1px solid var(--line);
-  border-radius:6px;
-  padding:6px 12px;
-  font-size:13px;
-  font-weight:600;
-  margin:0;
-  cursor:pointer;
-}
-.cal-btn:hover{background:#f5f9fb}
+.cal-btn{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;margin:0;cursor:pointer}
 .cal-title{font-weight:700;font-size:15px;color:var(--ink);min-width:170px;text-align:center}
 .seg-group{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.seg-btn{
-  background:#fff;
-  color:var(--ink);
-  border:0;
-  border-right:1px solid var(--line);
-  border-radius:0;
-  padding:6px 14px;
-  font-size:13px;
-  font-weight:700;
-  margin:0;
-  cursor:pointer;
-}
+.seg-btn{background:#fff;color:var(--ink);border:0;border-right:1px solid var(--line);border-radius:0;padding:6px 14px;font-size:13px;font-weight:700;margin:0;cursor:pointer}
 .seg-btn:last-child{border-right:0}
 .seg-btn.active{background:var(--teal);color:#fff}
-
 .cal-meta{font-size:12.5px;color:var(--muted);margin:12px 0 14px}
 .lesson-card{
   display:grid;
@@ -184,56 +201,18 @@ button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);margi
   margin-bottom:12px;
   background:#fff;
 }
-.lesson-card.aa-row{
-  border:2px solid var(--red);
-  background:#fff2f2;
-}
-.lesson-card.exam-green{
-  border:2px solid #1b8c54;
-  background:#1fa362;
-  color:#fff;
-}
-.lesson-card.exam-green h4,
-.lesson-card.exam-green .lesson-line,
-.lesson-card.exam-green .lesson-sub,
-.lesson-card.exam-green .slot-time,
-.lesson-card.exam-green .gr-label{color:#fff}
+.lesson-card.aa-row{border:2px solid var(--red);background:#fff2f2}
+.lesson-card.exam-green{border:2px solid #166b41;background:#1e8a55;color:#fff}
+.lesson-card.exam-green h4,.lesson-card.exam-green .lesson-line,.lesson-card.exam-green .lesson-sub,.lesson-card.exam-green .slot-time,.lesson-card.exam-green .gr-label{color:#fff}
 .slot-box{text-align:center;border-right:1px solid #eef3f6;padding-right:10px}
-.slot-circle{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:34px;
-  height:34px;
-  border-radius:50%;
-  background:#edf4f7;
-  color:#426073;
-  font-weight:700;
-  font-size:14px;
-  margin-bottom:5px;
-}
+.slot-circle{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#edf4f7;color:#426073;font-weight:700;font-size:14px;margin-bottom:5px}
 .slot-time{font-size:11px;color:var(--muted);line-height:1.35}
 .lesson-main h4{margin:0 0 4px;font-size:15px;color:#163244}
 .lesson-line{font-size:13px;color:#2c4759;margin:2px 0}
 .lesson-sub{font-size:12.5px;color:var(--muted)}
-.lesson-right{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-  border-left:1px solid #eef3f6;
-  padding-left:10px;
-  text-align:center;
-}
-.att-pill{
-  display:inline-block;
-  padding:3px 11px;
-  border-radius:999px;
-  font-size:12px;
-  font-weight:700;
-}
-.att-pill.present{background:#e3f4ec;color:#197849;border:1px solid #b5e2cc}
+.lesson-right{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-left:1px solid #eef3f6;padding-left:10px;text-align:center}
+.att-pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:700}
+.att-pill.present{background:#e3f4ec;color:#166b41;border:1px solid #b5e2cc}
 .att-pill.absent{background:#fde8e8;color:#b82525;border:1px solid #f4bcbc}
 .att-pill.none{background:#f2f6f8;color:#6c8291;border:1px solid #dce6ec}
 .dash-sep{color:#9db0bc;font-size:13px;line-height:1}
@@ -244,87 +223,36 @@ button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);margi
 .day-col h4{margin:0 0 8px;font-size:13.5px;color:var(--b2);border-bottom:1px solid #e7eff4;padding-bottom:4px}
 .mini-item{font-size:12.5px;padding:6px 8px;border-radius:6px;background:#f4f8fa;margin-bottom:6px;border-left:3px solid var(--g)}
 .mini-item.aa-row{border-left-color:var(--red);background:#fff3f3}
-.mini-item.exam-green{background:#1fa362;color:#fff;border-left-color:#0f5c35}
+.mini-item.exam-green{background:#1e8a55;color:#fff;border-left-color:#0f5c35}
 
 .month-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .m-head{text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:4px}
-.m-cell{
-  min-height:78px;
-  border:1px solid var(--line);
-  border-radius:6px;
-  padding:6px;
-  background:#fff;
-  font-size:12px;
-  cursor:pointer;
-}
+.m-cell{min-height:78px;border:1px solid var(--line);border-radius:6px;padding:6px;background:#fff;font-size:12px;cursor:pointer}
 .m-cell.empty{background:#f8fbfd;cursor:default}
 .m-cell.today{border-color:var(--b);background:#f0f8ff}
 .m-dot{margin-top:4px;font-size:11px;background:#e5f3fa;color:var(--b2);padding:2px 5px;border-radius:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-.note{
-  border-left:4px solid var(--b);
-  background:var(--soft);
-  padding:11px 14px;
-  border-radius:0 6px 6px 0;
-  margin:12px 0;
-  font-size:13.5px;
-}
-.photo{
-  width:105px;
-  height:140px;
-  object-fit:cover;
-  border:2px solid var(--line);
-  border-radius:6px;
-}
+/* Սխեմատիկ հիշողության պատմություն */
+.timeline{border-left:3px solid var(--b);margin:14px 0 14px 12px;padding-left:18px}
+.tl-item{position:relative;padding:10px 14px;margin-bottom:10px;background:#f8fbfd;border:1px solid var(--line);border-radius:8px}
+.tl-item::before{content:"";position:absolute;left:-26px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--b);border:2px solid #fff}
+
+.note{border-left:4px solid var(--b);background:var(--soft);padding:11px 14px;border-radius:0 6px 6px 0;margin:12px 0;font-size:13.5px}
+.photo{width:105px;height:140px;object-fit:cover;border:2px solid var(--line);border-radius:6px}
 .flex-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px}
 table{width:100%;border-collapse:collapse;margin-top:8px}
-th,td{
-  border-bottom:1px solid var(--line);
-  padding:8px;
-  text-align:left;
-  vertical-align:top;
-  white-space:pre-wrap;
-}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top;white-space:pre-wrap}
 th{color:var(--muted);font-size:12.5px;background:#f8fbfd}
-.score-circle{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-width:42px;
-  height:42px;
-  padding:0 9px;
-  border-radius:999px;
-  font-weight:800;
-  font-size:13.5px;
-  line-height:1;
-}
-.sc-green{background:#1fa362;color:#fff}
-.sc-blue{background:#1572b5;color:#fff}
+.score-circle{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;padding:0 9px;border-radius:999px;font-weight:800;font-size:13.5px;line-height:1}
+.sc-green{background:#1e8a55;color:#fff}
+.sc-blue{background:#0f4c81;color:#fff}
 .sc-yellow{background:#f5c82c;color:#111}
 .sc-red{background:#cf3636;color:#fff}
 .sc-gray{background:#738898;color:#fff}
-
-.att-dot{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:26px;
-  height:26px;
-  border-radius:50%;
-  font-size:12px;
-  font-weight:800;
-  margin-right:4px;
-}
-.att-p{background:#fff;color:#1468a8;border:2px solid #1468a8}
+.att-dot{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-size:12px;font-weight:800;margin-right:4px}
+.att-p{background:#fff;color:#0f4c81;border:2px solid #0f4c81}
 .att-a{background:#cf3636;color:#fff}
-
-.item-box{
-  border:1px solid var(--line);
-  border-radius:8px;
-  padding:12px 14px;
-  margin-bottom:10px;
-  background:#fcfefe;
-}
+.item-box{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:#fcfefe}
 .msg{color:var(--red);font-weight:700;margin-top:8px}
 .ok{color:var(--g2);font-weight:700;margin-top:8px}
 .print-only-sheet{display:none}
@@ -333,21 +261,22 @@ th{color:var(--muted);font-size:12.5px;background:#f8fbfd}
 @media(max-width:680px){
   .lesson-card{grid-template-columns:1fr;gap:10px}
   .slot-box,.lesson-right{border:0;padding:0;align-items:flex-start;text-align:left}
+  .a4-meta{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* Տպելիս / PDF արտածելիս՝ առանց կողային/ավելորդ բաների, միայն գնահատականները և ներքևում օրն ու ժամը */
+/* Մաքուր PDF / տպագրություն */
 @media print{
-  header,.nav-strip,.np,.cal-toolbar,.edu-wave,.student-full-ui{display:none!important}
+  header,.nav-strip,.np,.cal-toolbar,.student-full-ui,.staff-hide-print{display:none!important}
   body{background:#fff;color:#000}
   main{max-width:100%;margin:0;padding:0}
-  .print-only-sheet{display:block!important;border:1px solid #cbd5e1;border-radius:8px;padding:18px;background:#fff}
+  .print-only-sheet{display:block!important;padding:16px;background:#fff}
+  .a4-sheet{border:0;padding:0;margin:0;page-break-after:always}
   .print-footer{
     display:block!important;
-    margin-top:20px;
+    margin-top:18px;
     padding-top:10px;
     border-top:1px solid #94a3b8;
-    font-size:12.5px;
+    font-size:12px;
     color:#1e293b;
     text-align:center;
     font-weight:700;
@@ -360,13 +289,14 @@ th{color:var(--muted);font-size:12.5px;background:#f8fbfd}
 <main></main>
 
 <script>
-const KEY = 'usanogh_am_v3';
-const FALLBACK_KEYS = ['usanogh_am_v2', 'usanogh_am_v1'];
+const KEY = 'usanogh_am_v4';
+const FALLBACK_KEYS = ['usanogh_am_v3', 'usanogh_am_v2', 'usanogh_am_v1'];
 const ADMIN_EMAIL = 'xachikghukasyan36@gmail.com';
 const DEFAULT_PASS = '@Xach2008';
 
 const UNI_NAME = 'Խաչատուր Աբովյանի անվան հայկական պետական մանկավարժական համալսարան';
 const FACULTY_NAME = 'Կուլտուրա, օպերատորություն, գեղարվեստական լուսանկարչություն և սոցիալ-մշակութային գործունեություն';
+const CHAIR_NAME = 'Գեղարվեստական լուսանկարչություն';
 const DEPT_NAME = 'Գեղարվեստական լուսանկարչություն';
 const SPECIALTY_NAME = 'Գեղարվեստական լուսանկարչություն';
 
@@ -421,59 +351,30 @@ const SEED_SCHEDULE = {
 const DAY_NAMES = ['Կիրակի', 'Երկուշաբթի', 'Երեքշաբթի', 'Չորեքշաբթի', 'Հինգշաբթի', 'Ուրբաթ', 'Շաբաթ'];
 const MONTH_NAMES = ['Հունվար','Փետրվար','Մարտ','Ապրիլ','Մայիս','Հունիս','Հուլիս','Օգոստոս','Սեպտեմբեր','Հոկտեմբեր','Նոյեմբեր','Դեկտեմբեր'];
 
-const LOGO = `<svg width="46" height="40" viewBox="0 0 46 40" aria-hidden="true">
+const LOGO = `<svg width="44" height="38" viewBox="0 0 46 40" aria-hidden="true">
   <defs>
     <linearGradient id="uGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#249e63"/>
-      <stop offset="100%" stop-color="#1468a8"/>
+      <stop offset="0%" stop-color="#1e8a55"/>
+      <stop offset="100%" stop-color="#0f4c81"/>
     </linearGradient>
     <linearGradient id="uCap" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#1468a8"/>
-      <stop offset="100%" stop-color="#249e63"/>
+      <stop offset="0%" stop-color="#0f4c81"/>
+      <stop offset="100%" stop-color="#1e8a55"/>
     </linearGradient>
   </defs>
   <polygon points="23,3 41,11 23,19 5,11" fill="url(#uCap)"/>
-  <path d="M12 15v6c0 3.2 5 5.5 11 5.5s11-2.3 11-5.5v-6" fill="none" stroke="#1468a8" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M12 15v6c0 3.2 5 5.5 11 5.5s11-2.3 11-5.5v-6" fill="none" stroke="#0f4c81" stroke-width="2.2" stroke-linecap="round"/>
   <path d="M23 21c-5.5-3.2-11-2.8-15 0v14.5c4-2.5 9.5-2.8 15 0 5.5-2.8 11-2.5 15 0V21c-4-2.8-9.5-3.2-15 0z" fill="url(#uGrad)"/>
   <line x1="23" y1="21" x2="23" y2="35.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="38" cy="14" r="2.2" fill="#249e63"/>
-  <path d="M38 16v6" stroke="#249e63" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="38" cy="14" r="2.2" fill="#1e8a55"/>
+  <path d="M38 16v6" stroke="#1e8a55" stroke-width="1.8" stroke-linecap="round"/>
 </svg>`;
 
 function autoSemester(dateStr) {
   const d = dateStr ? new Date(dateStr + 'T12:00:00') : new Date();
   const m = d.getMonth() + 1;
-  const day = d.getDate();
-  if ((m === 9 && day >= 1) || (m > 9 && m < 12) || (m === 12 && day <= 28)) {
-    return { code: 'sem1', label: '1-ին կիսամյակ (Սեպտեմբերի 1 – Դեկտեմբերի 28)' };
-  }
-  if ((m === 1 && day >= 8) || (m > 1 && m < 7) || (m === 7 && day <= 5)) {
-    return { code: 'sem2', label: '2-րդ կիսամյակ (Հունվարի 8 – Հուլիսի 5)' };
-  }
-  return { code: 'sem1', label: '1-ին կիսամյակ (Սեպտեմբերի 1 – Դեկտեմբերի 28)' };
-}
-
-function getSemesterDatesForSubject(subjectName, semCode) {
-  const daysOfWeek = [];
-  Object.entries(db.schedule).forEach(([dow, slots]) => {
-    if (Array.isArray(slots) && slots.some(s => s.subject === subjectName)) {
-      daysOfWeek.push(Number(dow));
-    }
-  });
-  const targetDows = daysOfWeek.length ? daysOfWeek : [1];
-  const yrStart = Number((db.academicYear || '2026-2027').split('-')[0]) || 2026;
-  const start = semCode === 'sem2' ? new Date(yrStart + 1, 0, 8, 12, 0, 0) : new Date(yrStart, 8, 1, 12, 0, 0);
-  const end = semCode === 'sem2' ? new Date(yrStart + 1, 4, 31, 12, 0, 0) : new Date(yrStart, 11, 28, 12, 0, 0);
-
-  const list = [];
-  const cur = new Date(start);
-  while (cur <= end && list.length < 60) {
-    if (targetDows.includes(cur.getDay())) {
-      list.push(toIsoDate(cur));
-    }
-    cur.setDate(cur.getDate() + 1);
-  }
-  return list;
+  if (m >= 9 || m === 12) return { code: 'sem1', label: '1-ին կիսամյակ' };
+  return { code: 'sem2', label: '2-րդ կիսամյակ' };
 }
 
 function fresh() {
@@ -496,9 +397,9 @@ function fresh() {
     unifiedEntries: [],
     grades: [],
     attendance: [],
-    materials: [],
-    tests: [],
-    networkPosts: [],
+    assignments: [],
+    submissions: [],
+    generatedTestsHtml: '',
     memoryHistory: [],
     passwordResetRequests: [],
     doctors: [],
@@ -508,13 +409,15 @@ function fresh() {
 
 let db = load();
 let view = 'home';
-let tab = 'network';
+let tab = 'list';
 let me = null;
 let photo = '';
 let authMsg = '';
 let calDateStr = toIsoDate(new Date());
 let calMode = 'day';
 let editEntryId = null;
+let editStudentId = null;
+let aiGenerating = false;
 
 function toIsoDate(d) {
   const y = d.getFullYear();
@@ -535,10 +438,7 @@ function load() {
     if (!rawStr) {
       for (const fk of FALLBACK_KEYS) {
         const found = localStorage.getItem(fk);
-        if (found) {
-          rawStr = found;
-          break;
-        }
+        if (found) { rawStr = found; break; }
       }
     }
     const raw = rawStr ? JSON.parse(rawStr) : null;
@@ -555,9 +455,9 @@ function load() {
 
 function save() {
   try {
-    const serialized = JSON.stringify(db);
-    localStorage.setItem(KEY, serialized);
-    sessionStorage.setItem(KEY, serialized);
+    const s = JSON.stringify(db);
+    localStorage.setItem(KEY, s);
+    sessionStorage.setItem(KEY, s);
     return true;
   } catch (e) {
     alert('Պահպանումը չստացվեց․ հիշողությունը լցված է։');
@@ -567,10 +467,7 @@ function save() {
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const $ = s => document.querySelector(s);
-const val = id => {
-  const el = $('#' + id);
-  return el ? el.value.trim() : '';
-};
+const val = id => { const el = $('#' + id); return el ? el.value.trim() : ''; };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
 async function hash(s) {
@@ -589,20 +486,16 @@ async function ensureSeedHashes() {
 
 const inp = (id, l, t = 'text', v = '', extra = '') =>
   `<div><label for="${id}">${l}</label><input id="${id}" type="${t}" value="${esc(v)}" ${extra}></div>`;
-
 const opt = (id, l, arr, v = '') =>
   `<div><label for="${id}">${l}</label><select id="${id}">${arr.map(x => {
     const [k, n] = Array.isArray(x) ? x : [x, x];
     return `<option value="${esc(k)}"${String(k) === String(v) ? ' selected' : ''}>${esc(n)}</option>`;
   }).join('')}</select></div>`;
-
 const area = (id, l, v = '', rows = 2) =>
   `<label for="${id}">${l}</label><textarea id="${id}" rows="${rows}">${esc(v)}</textarea>`;
 
 function scoreBadge(numOrText) {
-  if (numOrText === 'ՍՏՈՒԳՎԱԾ') {
-    return `<span class="score-circle sc-green" style="min-width:74px;font-size:11.5px">Ստուգված</span>`;
-  }
+  if (numOrText === 'ՍՏՈՒԳՎԱԾ') return `<span class="score-circle sc-green" style="min-width:74px;font-size:11.5px">Ստուգված</span>`;
   if (numOrText === null || numOrText === undefined || numOrText === '' || Number.isNaN(Number(numOrText))) {
     return `<span class="score-circle sc-gray">—</span>`;
   }
@@ -615,23 +508,13 @@ function scoreBadge(numOrText) {
   return `<span class="score-circle ${cls}">${esc(n)}</span>`;
 }
 
-function absentCount(studentId) {
-  return db.attendance.filter(a => a.studentId === studentId && a.status === 'absent').length;
-}
-
-function presentCount(studentId) {
-  return db.attendance.filter(a => a.studentId === studentId && a.status === 'present').length;
-}
-
-function isExpelled(studentId) {
-  return absentCount(studentId) >= 95;
-}
+const absentCount = id => db.attendance.filter(a => a.studentId === id && a.status === 'absent').length;
+const presentCount = id => db.attendance.filter(a => a.studentId === id && a.status === 'present').length;
+const isExpelled = id => absentCount(id) >= 95;
 
 function triggerPrint() {
   const nowStr = new Date().toLocaleString('hy-AM');
-  document.querySelectorAll('.print-footer').forEach(el => {
-    el.textContent = nowStr;
-  });
+  document.querySelectorAll('.print-footer').forEach(el => { el.textContent = nowStr; });
   window.print();
 }
 
@@ -639,22 +522,14 @@ function go(v, nextTab) {
   view = v;
   if (nextTab) tab = nextTab;
   editEntryId = null;
+  editStudentId = null;
   photo = '';
   authMsg = '';
   render();
   scrollTo(0, 0);
 }
-
-function setTab(t) {
-  tab = t;
-  render();
-}
-
-function logout() {
-  me = null;
-  editEntryId = null;
-  go('home', 'network');
-}
+function setTab(t) { tab = t; render(); }
+function logout() { me = null; editEntryId = null; editStudentId = null; go('home', 'list'); }
 
 function shiftCal(delta) {
   const base = new Date(calDateStr + 'T12:00:00');
@@ -664,44 +539,31 @@ function shiftCal(delta) {
   calDateStr = toIsoDate(base);
   render();
 }
-
-function goTodayCal() {
-  calDateStr = toIsoDate(new Date());
-  render();
-}
-
-function setCalMode(m) {
-  calMode = m;
-  render();
-}
-
-function pickDayFromMonth(iso) {
-  calDateStr = iso;
-  calMode = 'day';
-  render();
-}
+function goTodayCal() { calDateStr = toIsoDate(new Date()); render(); }
+function setCalMode(m) { calMode = m; render(); }
+function pickDayFromMonth(iso) { calDateStr = iso; calMode = 'day'; render(); }
 
 function render() {
+  const isStaff = me && (me.role === 'doctor' || me.role === 'admin');
   const sem = autoSemester(calDateStr);
   $('header').innerHTML = `
-    <div class="logo" onclick="go('home','network')">${LOGO}<span>Ուսանող<em>.am</em></span></div>
+    <div class="logo" onclick="go('home','list')">${LOGO}<span>Ուսանող<em>.am</em></span></div>
     ${me
-      ? `<span class="nav-pill active">${esc(me.name)} (${esc(sem.label.split(' ')[0])} կիս.)</span>
+      ? `<span class="nav-pill active">${esc(me.name)} (${esc(sem.label)})</span>
          <button onclick="go('cab')">Անձնական էջ</button>
          <button class="r" onclick="logout()">Ելք</button>`
-      : `<button class="b" onclick="go('staff_login')">Դասախոսի / Վարիչի մուտք</button>
-         <button onclick="go('student_auth')">Ուսանողի մուտք / Գրանցում</button>`
+      : `<button class="b" onclick="go('staff_login')">Վարչական մուտք</button>
+         <button onclick="go('student_auth')">Ուսանողի մուտք և գրանցում</button>`
     }
   `;
 
   const navBar = `
     <div class="nav-strip np">
-      <button type="button" class="nav-pill ${tab === 'network' ? 'active' : ''}" onclick="setTab('network')">Ուսանողների ցանց</button>
-      <button type="button" class="nav-pill ${tab === 'tests' ? 'active' : ''}" onclick="setTab('tests')">Թեստավորում և ստուգում</button>
+      <button type="button" class="nav-pill ${tab === 'list' ? 'active' : ''}" onclick="setTab('list')">Ուսանողների ցանկ</button>
+      ${isStaff ? `<button type="button" class="nav-pill ${tab === 'tests' ? 'active' : ''}" onclick="setTab('tests')">Թեստավորում և ստուգում</button>` : ''}
       <button type="button" class="nav-pill ${tab === 'materials' ? 'active' : ''}" onclick="setTab('materials')">Ուսումնական նյութ</button>
       <button type="button" class="nav-pill ${tab === 'archive' ? 'active' : ''}" onclick="setTab('archive')">Արխիվ</button>
       <button type="button" class="nav-pill ${tab === 'memory' ? 'active' : ''}" onclick="setTab('memory')">Հիշողության պատմություն</button>
-      <button type="button" class="nav-pill ${tab === 'student_portal' ? 'active' : ''}" onclick="setTab('student_portal')">Ուսանող</button>
       <button type="button" class="nav-pill ${tab === 'grading' ? 'active' : ''}" onclick="setTab('grading')">Էլեկտրոնային գնահատում</button>
     </div>
   `;
@@ -710,7 +572,7 @@ function render() {
   if (view === 'staff_login') body = staffLoginView();
   else if (view === 'student_auth') body = studentAuthView();
   else if (view === 'cab' && me && me.role === 'student') body = studentCabinetView();
-  else if (view === 'cab' && me && (me.role === 'doctor' || me.role === 'admin')) body = staffCabinetView();
+  else if (view === 'cab' && isStaff) body = staffCabinetView();
   else body = homeView();
 
   $('main').innerHTML = navBar + body;
@@ -718,28 +580,20 @@ function render() {
 
 function homeView() {
   const sem = autoSemester(calDateStr);
-  const todayDow = new Date(calDateStr + 'T12:00:00').getDay();
-  const todayList = db.schedule[todayDow] || [];
-
   return `
     <div class="card hero np">
-      ${LOGO.replace('width="46" height="40"', 'width="116" height="100"')}
-      <h1>Ուսանող.am — Բուհական էլեկտրոնային հարթակ</h1>
-      <p class="sub"><b>${esc(UNI_NAME)}</b><br>${esc(FACULTY_NAME)} — բաժին՝ <b>${esc(DEPT_NAME)}</b><br>Ուս․ տարի՝ <b>${esc(db.academicYear)}</b> | Ավտոմատ կիսամյակ՝ <b>${esc(sem.label)}</b></p>
-      <svg class="edu-wave" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true">
-        <line x1="0" y1="32" x2="600" y2="32" stroke="#d7e3ea" stroke-width="2" stroke-dasharray="6 6"/>
-        <path class="wave-line" fill="none" stroke="url(#uGrad)" stroke-width="3.2" stroke-linecap="round" d="M0 32 C75 11, 125 53, 200 32 C275 11, 325 53, 400 32 C475 11, 525 53, 600 32"/>
-        <circle class="wave-dot" cx="120" cy="23" r="5" fill="#249e63"/>
-        <circle class="wave-dot" cx="300" cy="41" r="5" fill="#1468a8"/>
-        <circle class="wave-dot" cx="480" cy="23" r="5" fill="#249e63"/>
-      </svg>
-      <div>
-        <button class="b" onclick="go('staff_login')">Մուտք (Դասախոս / Վարիչ)</button>
-        <button onclick="go('student_auth')">Ուսանողի մուտք / Գրանցում</button>
+      ${LOGO.replace('width="44" height="38"', 'width="96" height="82"')}
+      <h1>Համալսարանական էլեկտրոնային հարթակ</h1>
+      <p class="sub"><b>${esc(UNI_NAME)}</b></p>
+      <div class="meta-grid">
+        <div class="meta-item"><b>Ֆակուլտետ</b>${esc(FACULTY_NAME)}</div>
+        <div class="meta-item"><b>Ամբիոն</b>${esc(CHAIR_NAME)}</div>
+        <div class="meta-item"><b>Բաժին</b>${esc(DEPT_NAME)}</div>
+        <div class="meta-item"><b>Ուստարի / Կիսամյակ</b>${esc(db.academicYear)} • ${esc(sem.label)}</div>
       </div>
-      <div class="note">
-        <b>Ընտրված օրվա դասացուցակ (${esc(formatArmDate(calDateStr))}, ${esc(DAY_NAMES[todayDow])})՝</b>
-        ${todayList.length ? todayList.map(x => `${x.slot}-ին ժամ (${SLOT_TIMES[x.slot] || ''})՝ ${esc(x.subject)}`).join(' • ') : 'Այսօր դասեր նախատեսված չեն։'}
+      <div>
+        <button class="b" onclick="go('staff_login')">Վարչական մուտք</button>
+        <button onclick="go('student_auth')">Ուսանողի մուտք և գրանցում</button>
       </div>
     </div>
     ${publicSectionContent()}
@@ -751,7 +605,6 @@ function specialRowClass(specCode) {
   if (['AS', 'MS', 'ST'].includes(specCode)) return 'aa-row';
   return '';
 }
-
 function specialBadgeLabel(specCode) {
   if (specCode === 'AS') return '<span class="att-pill absent">ԱՍ — Ամփոփիչ ստուգում</span>';
   if (specCode === 'MS') return '<span class="att-pill absent">ՄՍ — Միջանկյալ ստուգում</span>';
@@ -774,39 +627,33 @@ function buildScheduleCalendarBlock(studentId) {
   if (calMode === 'day') {
     const cards = [];
     baseSlots.forEach(item => {
-      const entry = dayEntries.find(e => e.subject === item.subject);
-      const attRec = studentId
-        ? db.attendance.find(a => a.studentId === studentId && a.subject === item.subject && a.date === calDateStr)
-        : null;
-      const grRecs = studentId
-        ? db.grades.filter(g => g.studentId === studentId && g.subject === item.subject)
-        : [];
-      const lastGr = grRecs.length ? grRecs[grRecs.length - 1] : null;
-      const effAtt = (entry && entry.studentId === studentId && entry.att) ? entry.att : (attRec ? attRec.status : '');
+      const entry = dayEntries.find(e => e.subject === item.subject && (!studentId || !e.studentId || e.studentId === studentId));
+      const attRec = studentId ? db.attendance.find(a => a.studentId === studentId && a.subject === item.subject && a.date === calDateStr) : null;
+      const grRec = studentId ? db.grades.find(g => g.studentId === studentId && g.subject === item.subject && g.date === calDateStr) : null;
 
-      let attHtml = `<span class="att-pill none">Չնշված</span>`;
+      const effAtt = (entry && entry.att) ? entry.att : (attRec ? attRec.status : '');
+      let attHtml = `<span class="att-pill none">—</span>`;
       if (effAtt === 'present') attHtml = `<span class="att-pill present">Ներկա</span>`;
       if (effAtt === 'absent') attHtml = `<span class="att-pill absent">Բացակա</span>`;
 
-      const rowCls = entry ? specialRowClass(entry.specCode) : '';
-      const badgeHtml = entry ? specialBadgeLabel(entry.specCode) : '';
-      const grDisplay = entry && entry.checkedOnly
-        ? scoreBadge('ՍՏՈՒԳՎԱԾ')
-        : (entry && entry.score !== '' && entry.score !== undefined ? scoreBadge(entry.score) : (lastGr ? scoreBadge(lastGr.score) : '—'));
+      let grDisplay = '—';
+      if (grRec) {
+        grDisplay = grRec.checkedOnly ? scoreBadge('ՍՏՈՒԳՎԱԾ') : scoreBadge(grRec.score);
+      } else if (entry && (entry.checkedOnly || (entry.score !== '' && entry.score !== undefined))) {
+        grDisplay = entry.checkedOnly ? scoreBadge('ՍՏՈՒԳՎԱԾ') : scoreBadge(entry.score);
+      }
 
       cards.push(`
-        <div class="lesson-card ${rowCls}">
+        <div class="lesson-card ${entry ? specialRowClass(entry.specCode) : ''}">
           <div class="slot-box">
             <div class="slot-circle">${esc(item.slot)}</div>
             <div class="slot-time">${esc(SLOT_TIMES[item.slot] || '')}</div>
           </div>
           <div class="lesson-main">
-            <h4>${esc(item.subject)} ${badgeHtml}</h4>
-            <div class="lesson-line">${entry && entry.topic ? esc(entry.topic) : '<span class="lesson-sub">Թեման գրանցված չէ:</span>'}</div>
-            ${entry && entry.goal ? `<div class="lesson-sub"><b>Նպատակ՝</b> ${esc(entry.goal)} • <b>Խնդիր՝</b> ${esc(entry.task || '—')} • <b>Վերջնարդյունք՝</b> ${esc(entry.outcome || '—')}</div>` : ''}
+            <h4>${esc(item.subject)} ${entry ? specialBadgeLabel(entry.specCode) : ''}</h4>
+            <div class="lesson-line">${entry && entry.topic ? esc(entry.topic) : '<span class="lesson-sub">Թեման գրանցված չէ</span>'}</div>
             <div class="lesson-line" style="margin-top:8px"><b>Տնային աշխատանք</b></div>
-            <div class="lesson-line">${entry && entry.homework ? esc(entry.homework) : '<span class="lesson-sub">Տնային աշխատանքը գրանցված չէ:</span>'}</div>
-            ${entry && entry.material ? `<div class="lesson-sub"><b>Ուսումնասիրվող նյութ՝</b> ${esc(entry.material)}</div>` : ''}
+            <div class="lesson-line">${entry && entry.homework ? esc(entry.homework) : '<span class="lesson-sub">Գրանցված չէ</span>'}</div>
           </div>
           <div class="lesson-right">
             ${attHtml}
@@ -816,33 +663,28 @@ function buildScheduleCalendarBlock(studentId) {
         </div>
       `);
     });
-
     extraEntries.forEach((entry, idx) => {
-      const rowCls = specialRowClass(entry.specCode);
       cards.push(`
-        <div class="lesson-card ${rowCls}">
+        <div class="lesson-card ${specialRowClass(entry.specCode)}">
           <div class="slot-box">
             <div class="slot-circle">${baseSlots.length + idx + 1}</div>
             <div class="slot-time">Լրացուցիչ</div>
           </div>
           <div class="lesson-main">
             <h4>${esc(entry.subject)} ${specialBadgeLabel(entry.specCode)}</h4>
-            <div class="lesson-line">${esc(entry.topic || 'Թեման գրանցված չէ:')}</div>
+            <div class="lesson-line">${esc(entry.topic || 'Թեման գրանցված չէ')}</div>
             <div class="lesson-line" style="margin-top:8px"><b>Տնային աշխատանք</b></div>
-            <div class="lesson-line">${entry.homework ? esc(entry.homework) : '<span class="lesson-sub">Տնային աշխատանքը գրանցված չէ:</span>'}</div>
+            <div class="lesson-line">${entry.homework ? esc(entry.homework) : '<span class="lesson-sub">Գրանցված չէ</span>'}</div>
           </div>
           <div class="lesson-right">
-            ${entry.att ? `<span class="att-pill ${entry.att === 'present' ? 'present' : 'absent'}">${entry.att === 'present' ? 'Ներկա' : 'Բացակա'}</span>` : '<span class="att-pill none">Չնշված</span>'}
+            ${entry.att ? `<span class="att-pill ${entry.att === 'present' ? 'present' : 'absent'}">${entry.att === 'present' ? 'Ներկա' : 'Բացակա'}</span>` : '<span class="att-pill none">—</span>'}
             <div class="dash-sep">${entry.checkedOnly ? scoreBadge('ՍՏՈՒԳՎԱԾ') : (entry.score !== '' ? scoreBadge(entry.score) : '—')}</div>
             <div class="gr-label">Գնահատականներ</div>
           </div>
         </div>
       `);
     });
-
-    calendarBody = cards.length
-      ? cards.join('')
-      : `<div class="item-box">Ընտրված օրը (${esc(formatArmDate(calDateStr))}) դասեր նախատեսված չեն։</div>`;
+    calendarBody = cards.length ? cards.join('') : `<div class="item-box">Ընտրված օրը (${esc(formatArmDate(calDateStr))}) դասեր նախատեսված չեն։</div>`;
   } else if (calMode === 'week') {
     const startOfWeek = new Date(dObj);
     const diffToMon = (dObj.getDay() + 6) % 7;
@@ -858,49 +700,26 @@ function buildScheduleCalendarBlock(studentId) {
           <h4>${esc(DAY_NAMES[curD.getDay()])} • ${curD.getDate()}.${String(curD.getMonth() + 1).padStart(2, '0')}</h4>
           ${items.length ? items.map(it => {
             const en = db.unifiedEntries.find(e => !e.archived && e.date === iso && e.subject === it.subject);
-            return `<div class="mini-item ${en ? specialRowClass(en.specCode) : ''}">
-              <b>${it.slot}. ${esc(it.subject)}</b><br>
-              <span>${en ? esc(en.topic) : 'Թեման գրանցված չէ'}</span>
-            </div>`;
+            return `<div class="mini-item ${en ? specialRowClass(en.specCode) : ''}"><b>${it.slot}. ${esc(it.subject)}</b><br><span>${en ? esc(en.topic) : '—'}</span></div>`;
           }).join('') : '<div class="lesson-sub">Դասեր չկան</div>'}
         </div>
       `);
     }
     calendarBody = `<div class="week-grid">${cols.join('')}</div>`;
   } else {
-    const y = dObj.getFullYear();
-    const m = dObj.getMonth();
-    const firstDay = new Date(y, m, 1);
-    const lastDay = new Date(y, m + 1, 0);
-    const leadBlanks = (firstDay.getDay() + 6) % 7;
-    const todayIso = toIsoDate(new Date());
+    const y = dObj.getFullYear(), m = dObj.getMonth();
+    const firstDay = new Date(y, m, 1), lastDay = new Date(y, m + 1, 0);
+    const leadBlanks = (firstDay.getDay() + 6) % 7, todayIso = toIsoDate(new Date());
     const cells = [];
-
-    ['Երկ','Երք','Չրք','Հնգ','Ուրբ','Շբթ','Կիր'].forEach(h => {
-      cells.push(`<div class="m-head">${h}</div>`);
-    });
-    for (let b = 0; b < leadBlanks; b++) {
-      cells.push(`<div class="m-cell empty"></div>`);
-    }
+    ['Երկ','Երք','Չրք','Հնգ','Ուրբ','Շբթ','Կիր'].forEach(h => cells.push(`<div class="m-head">${h}</div>`));
+    for (let b = 0; b < leadBlanks; b++) cells.push(`<div class="m-cell empty"></div>`);
     for (let dayNum = 1; dayNum <= lastDay.getDate(); dayNum++) {
       const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
-      const dowItem = new Date(iso + 'T12:00:00').getDay();
-      const cnt = (db.schedule[dowItem] || []).length;
-      const enMatch = db.unifiedEntries.find(e => !e.archived && e.date === iso);
-      cells.push(`
-        <div class="m-cell ${iso === todayIso ? 'today' : ''}" onclick="pickDayFromMonth('${iso}')">
-          <b>${dayNum}</b>
-          ${cnt ? `<div class="m-dot">${cnt} դաս</div>` : ''}
-          ${enMatch ? `<div class="m-dot">${esc(enMatch.subject)}</div>` : ''}
-        </div>
-      `);
+      const cnt = (db.schedule[new Date(iso + 'T12:00:00').getDay()] || []).length;
+      cells.push(`<div class="m-cell ${iso === todayIso ? 'today' : ''}" onclick="pickDayFromMonth('${iso}')"><b>${dayNum}</b>${cnt ? `<div class="m-dot">${cnt} դաս</div>` : ''}</div>`);
     }
     calendarBody = `<div class="month-grid">${cells.join('')}</div>`;
   }
-
-  const headerTitle = calMode === 'month'
-    ? `${MONTH_NAMES[dObj.getMonth()]} ${dObj.getFullYear()}`
-    : formatArmDate(calDateStr);
 
   return `
     <div class="card">
@@ -910,7 +729,7 @@ function buildScheduleCalendarBlock(studentId) {
           <button type="button" class="cal-btn" onclick="shiftCal(1)">&gt;</button>
           <button type="button" class="cal-btn" onclick="goTodayCal()">Այսօր</button>
         </div>
-        <div class="cal-title">${esc(headerTitle)}</div>
+        <div class="cal-title">${esc(calMode === 'month' ? `${MONTH_NAMES[dObj.getMonth()]} ${dObj.getFullYear()}` : formatArmDate(calDateStr))}</div>
         <div class="seg-group">
           <button type="button" class="seg-btn ${calMode === 'day' ? 'active' : ''}" onclick="setCalMode('day')">Օր</button>
           <button type="button" class="seg-btn ${calMode === 'week' ? 'active' : ''}" onclick="setCalMode('week')">Շաբաթ</button>
@@ -919,127 +738,324 @@ function buildScheduleCalendarBlock(studentId) {
       </div>
       <div class="cal-meta">${totalCount} դաս • ${hwCount} առաջադրանք</div>
       ${calendarBody}
-      <div class="print-footer"></div>
     </div>
   `;
 }
 
 function publicSectionContent() {
-  if (tab === 'network') {
+  const isStaff = me && (me.role === 'doctor' || me.role === 'admin');
+
+  if (tab === 'list') {
     return `<div class="card">
-      <h2>Ուսանողների ցանց</h2>
-      ${me ? `
-        ${area('np_txt', 'Հրապարակել գրառում ուսանողական ցանցում', '', 2)}
-        <button onclick="addNetworkPost()">Հրապարակել</button>
-      ` : `<p class="note">Գրառում կատարելու համար մուտք գործեք որպես ուսանող կամ դասախոս։</p>`}
-      ${db.networkPosts.slice().reverse().map(p => `
-        <div class="item-box">
-          <div><b>${esc(p.author)}</b> <small>(${esc(p.roleLabel)} • ${esc(p.at)})</small></div>
-          <div style="margin-top:6px">${esc(p.text)}</div>
-        </div>
-      `).join('') || '<p>Ցանցում դեռ հրապարակումներ չկան։</p>'}
-      <div class="print-footer"></div>
+      <h2>Ուսանողների ցանկ</h2>
+      <table>
+        <thead><tr><th>#</th><th>Անուն, Ազգանուն</th><th>Կուրս / Ուստարի</th><th>Ներկա / Բացակա</th><th>Կարգավիճակ</th></tr></thead>
+        <tbody>
+          ${db.students.map((s, i) => `
+            <tr>
+              <td>${i + 1}</td>
+              <td><b>${esc(s.name)} ${esc(s.last)}</b></td>
+              <td>${s.course}-րդ կուրս • ${esc(s.year)}</td>
+              <td><span class="att-dot att-p">Ն</span> ${presentCount(s.id)} &nbsp; <span class="att-dot att-a">Բ</span> ${absentCount(s.id)}</td>
+              <td>${s.transferredTo ? `Տեղափոխվել է՝ ${esc(s.transferredTo)}` : (isExpelled(s.id) ? '<span class="msg">Հեռացված (95+ բացակա)</span>' : (s.archived ? 'Արխիվացված' : 'Ակտիվ'))}</td>
+            </tr>
+          `).join('') || '<tr><td colspan="5">Գրանցված ուսանողներ դեռ չկան։</td></tr>'}
+        </tbody>
+      </table>
     </div>`;
   }
 
-  if (tab === 'tests') {
+  if (tab === 'tests' && isStaff) {
+    const activeSubs = db.subjects.filter(s => !s.archived).map(s => s.name);
     return `<div class="card">
-      <h2>Թեստավորում և ստուգում</h2>
-      ${(me && (me.role === 'doctor' || me.role === 'admin')) ? `
-        <div class="row">
-          ${inp('ts_title', 'Թեստի կամ ստուգման վերնագիր')}
-          ${opt('ts_sub', 'Առարկա', db.subjects.filter(s => !s.archived).map(s => s.name))}
-        </div>
-        ${area('ts_q', 'Հարցեր / ստուգման պահանջներ', '', 2)}
-        <button onclick="addTest()">Ավելացնել թեստ / ստուգում</button>
-      ` : ''}
-      ${db.tests.slice().reverse().map(t => `
-        <div class="item-box">
-          <div><b>${esc(t.title)}</b> — <span class="nav-pill active">${esc(t.subject)}</span> <small>(${esc(t.by)} • ${esc(t.at)})</small></div>
-          <div style="margin-top:6px">${esc(t.questions)}</div>
-        </div>
-      `).join('') || '<p>Առայժմ թեստեր կամ ստուգման առաջադրանքներ տեղադրված չեն։</p>'}
-      <div class="print-footer"></div>
-    </div>`;
+      <h2>Թեստավորում և ստուգում (ԱԻ գեներատոր — A4 PDF)</h2>
+      <div class="row">
+        ${opt('ai_sub', 'Առարկա', activeSubs)}
+        ${opt('ai_sem', 'Կիսամյակ', [['1-ին կիսամյակ', '1-ին կիսամյակ'], ['2-րդ կիսամյակ', '2-րդ կիսամյակ']])}
+        ${opt('ai_course', 'Կուրս', [['1-ին կուրս','1-ին կուրս'],['2-րդ կուրս','2-րդ կուրս'],['3-րդ կուրս','3-րդ կուրս'],['4-րդ կուրս','4-րդ կուրս']])}
+        ${inp('ai_date', 'Ամսաթիվ', 'date', toIsoDate(new Date()))}
+      </div>
+      ${area('ai_topics', 'Անցած թեմաներ (ստորակետով կամ նոր տողով)', '', 2)}
+      <div class="row">
+        ${inp('ai_choice', 'Ընտրովի հարցերի քանակ', 'number', '2', 'min="0" max="30"')}
+        ${inp('ai_check', 'Նշովի հարցերի քանակ', 'number', '2', 'min="0" max="30"')}
+        ${inp('ai_written', 'Գրովի հարցերի քանակ', 'number', '1', 'min="0" max="20"')}
+        ${opt('ai_diff', 'Բարդության աստիճան', ['Հեշտ', 'Միջին', 'Բարդ'])}
+      </div>
+      <div class="row">
+        ${inp('ai_max_pts', 'Ընդհանուր միավորանոց համակարգ', 'number', '20', 'min="1" max="100"')}
+        ${inp('ai_vars', 'Տարբերակների քանակ', 'number', '2', 'min="1" max="10"')}
+      </div>
+      <button class="b" onclick="generateAiTest()">Ստեղծել (ԱԻ Գեներացիա)</button>
+      ${db.generatedTestsHtml ? `<button onclick="triggerPrint()">Արտածել PDF / Տպագրել (A4)</button>` : ''}
+      ${aiGenerating ? `<div class="ai-loader"><div class="ai-spinner"></div>Արհեստական բանականությունը գեներացնում է թեստի տարբերակները…</div>` : ''}
+      <div id="ai_output">${db.generatedTestsHtml || ''}</div>
+    </div>
+    <div class="print-only-sheet">${db.generatedTestsHtml || ''}<div class="print-footer"></div></div>`;
   }
 
   if (tab === 'materials') {
-    return `
-      ${buildScheduleCalendarBlock(me && me.role === 'student' ? me.id : null)}
-      <div class="card">
-        <h2>Ուսումնական նյութեր</h2>
-        ${db.materials.slice().reverse().map(m => `
-          <div class="item-box">
-            <div><b>${esc(m.title)}</b> (${esc(m.subject)}) <small>• ${esc(m.by)}</small></div>
-            <div style="margin-top:4px">${esc(m.body)}</div>
+    const activeSubs = db.subjects.filter(s => !s.archived).map(s => s.name);
+    const activeAss = db.assignments.filter(a => !a.archived);
+    return `<div class="card">
+      <h2>Ուսումնական նյութ (Google Classroom ոճով)</h2>
+      ${isStaff ? `
+        <div class="item-box">
+          <h3>Ավելացնել հանձնարարություն / նյութ</h3>
+          <div class="row">
+            ${opt('as_sub', 'Առարկա', activeSubs)}
+            ${inp('as_title', 'Վերնագիր (օրինակ՝ Ռեֆերատ)')}
+            ${inp('as_from', 'Սկսման ամսաթիվ', 'date', toIsoDate(new Date()))}
+            ${inp('as_due', 'Վերջնաժամկետ', 'date', toIsoDate(new Date(Date.now() + 7 * 86400000)))}
           </div>
-        `).join('') || '<p>Լրացուցիչ ուսումնական նյութեր դեռ չկան։</p>'}
-        <div class="print-footer"></div>
-      </div>
-    `;
+          ${area('as_req', 'Պահանջը և հրահանգները', '', 2)}
+          <label>Կցել ֆայլ (ըստ ցանկության)</label>
+          <input type="file" id="as_file">
+          <button onclick="createAssignment()">Տեղադրել առաջադրանք</button>
+        </div>
+      ` : ''}
+
+      <h3>Առաջադրանքներ և ուղարկված նյութեր</h3>
+      ${activeAss.length ? activeAss.slice().reverse().map(a => {
+        const subs = db.submissions.filter(s => s.assignmentId === a.id);
+        return `<div class="item-box">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <div><b>${esc(a.subject)}</b> — <b>${esc(a.title)}</b></div>
+            <div><small>Ժամկետ՝ ${esc(a.fromDate)} – ${esc(a.dueDate)}</small></div>
+          </div>
+          <p style="margin:6px 0">${esc(a.req)}</p>
+          ${a.fileName ? `<div class="lesson-sub">Կցված ֆայլ՝ <b>${esc(a.fileName)}</b></div>` : ''}
+          ${(me && me.role === 'student') ? `
+            <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)">
+              <input type="text" id="sub_note_${a.id}" placeholder="Մեկնաբանություն կամ աշխատանքի հղում">
+              <input type="file" id="sub_file_${a.id}" style="margin-top:6px">
+              <button onclick="submitStudentWork('${a.id}')">Ուղարկել աշխատանքը</button>
+            </div>
+          ` : ''}
+          ${isStaff ? `
+            <div style="margin-top:8px">
+              <button class="ghost" onclick="archiveAssignment('${a.id}')">Արխիվացնել</button>
+              <button class="r" onclick="deleteAssignment('${a.id}')">Ջնջել</button>
+            </div>
+            <div style="margin-top:10px">
+              <b>Ուղարկված աշխատանքներ (${subs.length})</b>
+              ${subs.map(su => `
+                <div class="mini-item" style="margin-top:6px">
+                  <b>${esc(su.studentName)}</b> • ${esc(su.at)} ${su.isLate ? '<span class="att-pill absent">Ուղարկվել է ուշացած</span>' : '<span class="att-pill present">Ժամանակին</span>'}
+                  ${su.note ? `<div>${esc(su.note)}</div>` : ''}
+                  ${su.fileName ? `<div>Ֆայլ՝ <b>${esc(su.fileName)}</b></div>` : ''}
+                  <div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap">
+                    <input type="number" id="sub_gr_${su.id}" value="${esc(su.grade ?? '')}" placeholder="Գնահատական" style="width:120px" min="0" max="100">
+                    <button class="b" onclick="gradeSubmission('${su.id}')">Պահպանել գնահատականը</button>
+                  </div>
+                </div>
+              `).join('') || '<div class="lesson-sub">Դեռ աշխատանքներ չեն ուղարկվել։</div>'}
+            </div>
+          ` : ''}
+        </div>`;
+      }).join('') : '<p>Տեղադրված ուսումնական նյութեր կամ հանձնարարություններ դեռ չկան։</p>'}
+    </div>`;
   }
 
   if (tab === 'archive') {
+    const archAss = db.assignments.filter(a => a.archived);
     const archSubs = db.subjects.filter(s => s.archived);
     const archEntries = db.unifiedEntries.filter(e => e.archived);
-    const archStuds = db.students.filter(s => s.archived || isExpelled(s.id));
+    const archStuds = db.students.filter(s => s.archived || isExpelled(s.id) || s.transferredTo);
     return `<div class="card">
-      <h2>Արխիվ</h2>
+      <h2>Արխիվ (անժամկետ պահպանում և վերականգնում)</h2>
+      <h3>Արխիվացված ուսումնական նյութեր</h3>
+      ${archAss.length ? archAss.map(a => `<div class="item-box"><b>${esc(a.subject)}</b> — ${esc(a.title)} <button class="b" onclick="restoreAssignment('${a.id}')">Վերականգնել</button> <button class="r" onclick="deleteAssignment('${a.id}')">Ջնջել</button></div>`).join('') : '<p>Արխիվացված նյութեր չկան։</p>'}
       <h3>Արխիվացված առարկաներ</h3>
-      ${archSubs.length ? archSubs.map(s => `<div class="item-box"><b>${esc(s.name)}</b> — ${s.course}-րդ կուրս (${esc(s.year)})</div>`).join('') : '<p>Արխիվացված առարկաներ չկան։</p>'}
-      <h3>Արխիվացված ուսումնական և գնահատման գրառումներ</h3>
+      ${archSubs.length ? archSubs.map(s => `<div class="item-box"><b>${esc(s.name)}</b> — ${s.course}-րդ կուրս (${esc(s.year)}) <button class="b" onclick="toggleSubjectArchive('${s.id}')">Վերականգնել</button></div>`).join('') : '<p>Արխիվացված առարկաներ չկան։</p>'}
+      <h3>Արխիվացված դասի և գնահատման գրառումներ</h3>
       ${archEntries.length ? archEntries.map(e => `<div class="item-box"><b>${esc(e.date)}</b> — ${esc(e.subject)} • ${esc(e.topic)}</div>`).join('') : '<p>Արխիվացված գրառումներ չկան։</p>'}
-      <h3>Արխիվացված կամ հեռացված ուսանողական տվյալներ</h3>
-      ${archStuds.length ? archStuds.map(s => `<div class="item-box"><b>${esc(s.name)} ${esc(s.last)}</b> — ${s.course}-րդ կուրս (${esc(s.year)}) • Բացակա՝ ${absentCount(s.id)} ${isExpelled(s.id) ? '— Հեռացվել է համալսարանից (95+ բացակա)' : ''}</div>`).join('') : '<p>Արխիվացված ուսանողներ չկան։</p>'}
-      <div class="print-footer"></div>
+      <h3>Արխիվացված / տեղափոխված ուսանողներ</h3>
+      ${archStuds.length ? archStuds.map(s => `<div class="item-box"><b>${esc(s.name)} ${esc(s.last)}</b> • ${s.transferredTo ? 'Տեղափոխվել է՝ ' + esc(s.transferredTo) : 'Բացակա՝ ' + absentCount(s.id)}</div>`).join('') : '<p>Արխիվացված ուսանողներ չկան։</p>'}
     </div>`;
   }
 
   if (tab === 'memory') {
     return `<div class="card">
-      <h2>Հիշողության պատմություն</h2>
-      <p class="note">Բոլոր գրանցումները, գնահատականները, հաճախելիությունը, խմբագրումները, արխիվացումները և կուրսի տեղափոխությունները պահպանվում են անխափան։</p>
-      ${db.memoryHistory.slice().reverse().map(h => `
-        <div class="item-box"><small>${esc(h.at)}</small> — <b>${esc(h.text)}</b></div>
-      `).join('') || '<p>Պատմության գրառումներ դեռ չկան։</p>'}
-      <div class="print-footer"></div>
-    </div>`;
-  }
-
-  if (tab === 'student_portal') {
-    return `<div class="card">
-      <h2>Ուսանող</h2>
-      <p>Ուսանողը մուտք է գործում իր անձնական էջ՝ տեսնելու իր դասացուցակը, ներկա/բացակաները, թեմատիկ և կիսամյակային գնահատականները։ Ուսանողը չի կարող փոփոխել տվյալները։</p>
-      <button onclick="go('student_auth')">Ուսանողի մուտք / Գրանցում</button>
-      <div class="print-footer"></div>
+      <h2>Հիշողության պատմություն (սխեմատիկ)</h2>
+      <div class="timeline">
+        ${db.memoryHistory.slice().reverse().map(h => `
+          <div class="tl-item"><small>${esc(h.at)}</small><div><b>${esc(h.text)}</b></div></div>
+        `).join('') || '<p>Պատմության գրառումներ դեռ չկան։</p>'}
+      </div>
     </div>`;
   }
 
   return `<div class="card">
-    <h2>Էլեկտրոնային գնահատում (100-բալանոց սանդղակ)</h2>
-    <p>60-ը անցողիկ է, 90–100-ը՝ գերազանց։ Կիսամյակի հաստատման դեպքում միջինը հաշվվում է և կլորացվում դեպի ներքև (օրինակ՝ 75.5 → 75)։</p>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+    <h2>Էլեկտրոնային գնահատում (100-բալանոց համակարգ)</h2>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;padding:10px">
       <span>${scoreBadge(95)} 90–100 (Գերազանց)</span>
       <span>${scoreBadge(82)} 70–89</span>
       <span>${scoreBadge(66)} 65–67</span>
       <span>${scoreBadge(60)} 60 (Անցողիկ)</span>
       <span>${scoreBadge('ՍՏՈՒԳՎԱԾ')} Ստուգված</span>
       <span><span class="att-dot att-p">Ն</span> Ներկա</span>
-      <span><span class="att-dot att-a">Բ</span> Բացակա (95 բացակա = հեռացում)</span>
+      <span><span class="att-dot att-a">Բ</span> Բացակա</span>
     </div>
-    <div class="print-footer"></div>
   </div>`;
+}
+
+function generateAiTest() {
+  const sub = val('ai_sub');
+  const sem = val('ai_sem');
+  const course = val('ai_course');
+  const date = val('ai_date') || toIsoDate(new Date());
+  const topicsRaw = val('ai_topics');
+  const topics = topicsRaw ? topicsRaw.split(/[\n,]+/).map(x => x.trim()).filter(Boolean) : [sub + ' — ընդհանուր թեմաներ'];
+  const nChoice = Math.max(0, Number(val('ai_choice')) || 0);
+  const nCheck = Math.max(0, Number(val('ai_check')) || 0);
+  const nWritten = Math.max(0, Number(val('ai_written')) || 0);
+  const diff = val('ai_diff');
+  const maxPts = Math.max(1, Number(val('ai_max_pts')) || 20);
+  const vars = Math.max(1, Math.min(10, Number(val('ai_vars')) || 1));
+
+  const totalQ = Math.max(1, nChoice + nCheck + nWritten);
+  const perQ = (maxPts / totalQ).toFixed(1).replace(/\.0$/, '');
+
+  aiGenerating = true;
+  render();
+
+  setTimeout(() => {
+    let html = '';
+    for (let v = 1; v <= vars; v++) {
+      let qIdx = 1;
+      let qBlocks = '';
+
+      for (let i = 0; i < nChoice; i++) {
+        const tp = topics[(i + v - 1) % topics.length];
+        qBlocks += `<div class="a4-q"><b>${qIdx++}. [Ընտրովի • ${perQ} միավոր]</b> Ըստ «${esc(tp)}» թեմայի (${esc(diff)} մակարդակ) ընտրեք ճիշտ տարբերակը՝
+          <div>ա) Հիմնական դրույթ 1 &nbsp;&nbsp; բ) Հիմնական դրույթ 2 &nbsp;&nbsp; գ) Հիմնական դրույթ 3 &nbsp;&nbsp; դ) Հիմնական դրույթ 4</div></div>`;
+      }
+      for (let i = 0; i < nCheck; i++) {
+        const tp = topics[(i + v) % topics.length];
+        qBlocks += `<div class="a4-q"><b>${qIdx++}. [Նշովի • ${perQ} միավոր]</b> Նշեք «${esc(tp)}» թեմային վերաբերող ճիշտ պնդումները՝
+          <div>☐ Պնդում 1 &nbsp;&nbsp; ☐ Պնդում 2 &nbsp;&nbsp; ☐ Պնդում 3 &nbsp;&nbsp; ☐ Պնդում 4</div></div>`;
+      }
+      for (let i = 0; i < nWritten; i++) {
+        const tp = topics[(i + v + 1) % topics.length];
+        qBlocks += `<div class="a4-q"><b>${qIdx++}. [Գրովի • ${perQ} միավոր]</b> Բացատրեք և վերլուծեք «${esc(tp)}» թեման (${esc(diff)} մակարդակ)։
+          <div class="write-lines"></div><div class="write-lines"></div><div class="write-lines"></div></div>`;
+      }
+
+      html += `<div class="a4-sheet">
+        <div class="a4-header">
+          <div style="font-size:13px">${esc(UNI_NAME)}</div>
+          <div style="font-size:12px">${esc(FACULTY_NAME)} • Ամբիոն՝ ${esc(CHAIR_NAME)}</div>
+          <h2 style="border:0;margin:8px 0 0;padding:0;color:#000">ԳՐԱՎՈՐ ԱՇԽԱՏԱՆՔ — Տարբերակ ${v}</h2>
+        </div>
+        <div class="a4-meta">
+          <div><b>Առարկա՝</b> ${esc(sub)}</div>
+          <div><b>Ամսաթիվ՝</b> ${esc(date)}</div>
+          <div><b>Կուրս / Կիսամյակ՝</b> ${esc(course)} • ${esc(sem)}</div>
+          <div><b>Ուսումնական տարի՝</b> ${esc(db.academicYear)}</div>
+          <div><b>Ուսանողի Ա․Ա․Հ․՝</b> ______________________</div>
+          <div><b>Առավելագույն միավոր՝</b> ${esc(maxPts)}</div>
+        </div>
+        ${qBlocks}
+      </div>`;
+    }
+
+    db.generatedTestsHtml = html;
+    db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `ԱԻ թեստ գեներացվեց՝ ${sub} (${vars} տարբերակ, ${totalQ} հարց)` });
+    aiGenerating = false;
+    save();
+    render();
+  }, 1100);
+}
+
+function createAssignment() {
+  const subject = val('as_sub');
+  const title = val('as_title');
+  const fromDate = val('as_from') || toIsoDate(new Date());
+  const dueDate = val('as_due') || fromDate;
+  const req = val('as_req');
+  const fEl = $('#as_file');
+  const fileName = fEl && fEl.files && fEl.files[0] ? fEl.files[0].name : '';
+  if (!title) return;
+  db.assignments.push({ id: uid(), subject, title, fromDate, dueDate, req, fileName, archived: false, by: me.name });
+  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Ավելացվեց հանձնարարություն՝ ${subject} — ${title}` });
+  save();
+  render();
+}
+
+function submitStudentWork(assId) {
+  const ass = db.assignments.find(a => a.id === assId);
+  if (!ass || !me) return;
+  const note = $('#sub_note_' + assId) ? $('#sub_note_' + assId).value.trim() : '';
+  const fEl = $('#sub_file_' + assId);
+  const fileName = fEl && fEl.files && fEl.files[0] ? fEl.files[0].name : '';
+  const nowIso = toIsoDate(new Date());
+  const isLate = nowIso > ass.dueDate;
+  db.submissions.push({
+    id: uid(),
+    assignmentId: assId,
+    studentId: me.id,
+    studentName: me.name,
+    note,
+    fileName,
+    at: new Date().toLocaleString('hy-AM'),
+    isLate,
+    grade: ''
+  });
+  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Ուսանող ${me.name}-ը ուղարկեց «${ass.title}» աշխատանքը${isLate ? ' (ուշացած)' : ''}` });
+  save();
+  render();
+}
+
+function gradeSubmission(subId) {
+  const su = db.submissions.find(s => s.id === subId);
+  if (!su) return;
+  const gr = $('#sub_gr_' + subId) ? $('#sub_gr_' + subId).value.trim() : '';
+  su.grade = gr;
+  const ass = db.assignments.find(a => a.id === su.assignmentId);
+  if (ass && gr !== '') {
+    db.grades.push({
+      id: uid(),
+      studentId: su.studentId,
+      subject: ass.subject,
+      topic: ass.title,
+      score: Number(gr),
+      checkedOnly: false,
+      desc: 'Ուսումնական նյութի գնահատական',
+      date: toIsoDate(new Date()),
+      by: me.name
+    });
+  }
+  save();
+  render();
+}
+
+function archiveAssignment(id) {
+  const a = db.assignments.find(x => x.id === id);
+  if (a) a.archived = true;
+  save();
+  render();
+}
+function restoreAssignment(id) {
+  const a = db.assignments.find(x => x.id === id);
+  if (a) a.archived = false;
+  save();
+  render();
+}
+function deleteAssignment(id) {
+  db.assignments = db.assignments.filter(x => x.id !== id);
+  save();
+  render();
 }
 
 function staffLoginView() {
   return `<div class="card">
-    <h2>Դասախոսի / Վարիչի մուտք</h2>
+    <h2>Վարչական մուտք</h2>
     ${opt('s_role', 'Մուտքի տեսակ', [['doctor', 'Դասախոս'], ['admin', 'Վարիչ / Օպերատոր']])}
     ${inp('s_login', 'Մուտքանուն կամ էլ․ հասցե', 'text', '')}
     ${inp('s_pass', 'Գաղտնաբառ', 'password', '')}
     <button onclick="doStaffLogin()">Մուտք գործել</button>
-    <button class="ghost" onclick="go('home','network')">Հետ</button>
-    <p class="note">Վարիչ/օպերատոր՝ <b>${esc(ADMIN_EMAIL)}</b>։ Դասախոսները մուտք են գործում իրենց անհատական մուտքանունով և գաղտնաբառով։</p>
+    <button class="ghost" onclick="go('home','list')">Հետ</button>
     <p class="msg" id="m">${esc(authMsg)}</p>
   </div>`;
 }
@@ -1048,29 +1064,19 @@ async function doStaffLogin() {
   const role = val('s_role');
   const loginVal = val('s_login').toLowerCase();
   const pw = val('s_pass');
-  if (!loginVal || !pw) {
-    $('#m').textContent = 'Լրացրեք մուտքանունը և գաղտնաբառը։';
-    return;
-  }
+  if (!loginVal || !pw) { $('#m').textContent = 'Լրացրեք մուտքանունը և գաղտնաբառը։'; return; }
   const h = await hash(pw);
   if (role === 'admin') {
     if (loginVal === ADMIN_EMAIL.toLowerCase() && (h === db.adminHash || pw === DEFAULT_PASS)) {
-      db.adminHash = h;
-      save();
+      db.adminHash = h; save();
       me = { role: 'admin', id: 'admin', name: 'Վարիչ / Օպերատոր' };
-      go('cab');
-      return;
+      go('cab'); return;
     }
-    $('#m').textContent = 'Վարիչի մուտքանունը կամ գաղտնաբառը սխալ է։';
-    return;
+    $('#m').textContent = 'Մուտքանունը կամ գաղտնաբառը սխալ է։'; return;
   }
   const doc = db.doctors.find(d => !d.off && d.login.toLowerCase() === loginVal && (d.pass === h || pw === DEFAULT_PASS));
-  if (!doc) {
-    $('#m').textContent = 'Դասախոսի մուտքանունը կամ գաղտնաբառը սխալ է։';
-    return;
-  }
-  doc.pass = h;
-  save();
+  if (!doc) { $('#m').textContent = 'Մուտքանունը կամ գաղտնաբառը սխալ է։'; return; }
+  doc.pass = h; save();
   me = { role: 'doctor', id: doc.id, name: doc.name, spec: doc.spec };
   go('cab');
 }
@@ -1078,7 +1084,7 @@ async function doStaffLogin() {
 function studentAuthView() {
   return `
     <div class="card">
-      <h2>Ուսանողի մուտք (Անձնական էջ)</h2>
+      <h2>Ուսանողի մուտք</h2>
       ${inp('st_l_email', 'Էլ․ հասցե', 'email')}
       ${inp('st_l_pass', 'Գաղտնաբառ', 'password')}
       <button class="b" onclick="doStudentLogin()">Մուտք գործել</button>
@@ -1086,33 +1092,19 @@ function studentAuthView() {
       <p class="msg" id="m">${esc(authMsg)}</p>
       <p class="ok" id="rm_ok"></p>
     </div>
-
     <div class="card">
-      <h2>Ուսանողի գրանցում (Անձնական տվյալներ)</h2>
+      <h2>Ուսանողի գրանցում</h2>
       <div class="flex-head">
         <img id="pv" class="photo" alt="3x4 նկար" hidden>
-        <div style="flex:1;min-width:200px">
-          <label>Նկար 3×4 (ըստ ցանկության)</label>
-          <input type="file" accept="image/*" onchange="pickPhoto(this)">
-        </div>
+        <div style="flex:1;min-width:200px"><label>Նկար 3×4</label><input type="file" accept="image/*" onchange="pickPhoto(this)"></div>
       </div>
       <div class="row">
         ${inp('st_name', 'Անուն')}
         ${inp('st_last', 'Ազգանուն')}
         ${inp('st_father', 'Հայրանուն')}
-        ${inp('st_doc', 'Անձը հաստատող փաստաթուղթ')}
-        ${inp('st_birth', 'Ծննդյան ամսաթիվ', 'date')}
-        ${inp('st_ssn', 'ՀԾՀ (եթե ունեք)')}
-        ${inp('st_addr', 'Փաստացի բնակության հասցե')}
         ${inp('st_phone', 'Հեռախոս', 'tel')}
-        ${opt('st_sex', 'Սեռ', ['Արական', 'Իգական'])}
-        ${inp('st_cit', 'Քաղաքացիություն', 'text', 'Հայաստան')}
-        ${inp('st_nat', 'Ազգություն', 'text', 'հայ')}
         ${opt('st_course', 'Կուրս', [['1','1-ին կուրս'],['2','2-րդ կուրս'],['3','3-րդ կուրս'],['4','4-րդ կուրս']], '1')}
         ${inp('st_year', 'Ուսումնական տարի', 'text', db.academicYear)}
-        ${inp('st_uni', 'Ուսումնական հաստատություն', 'text', UNI_NAME)}
-        ${inp('st_fac', 'Ֆակուլտետ', 'text', FACULTY_NAME)}
-        ${inp('st_dept', 'Բաժին', 'text', DEPT_NAME)}
         ${inp('st_email', 'Էլ․ հասցե', 'email')}
         ${inp('st_pass', 'Գաղտնաբառ (8+ նիշ)', 'password')}
       </div>
@@ -1124,27 +1116,12 @@ function studentAuthView() {
 
 function requestPasswordReset() {
   const email = val('st_l_email').toLowerCase();
-  if (!email) {
-    $('#m').textContent = 'Գրեք ձեր գրանցված էլ․ հասցեն՝ գաղտնաբառի վերականգնման հարցում ուղարկելու համար։';
-    return;
-  }
   const st = db.students.find(s => s.email.toLowerCase() === email);
-  if (!st) {
-    $('#m').textContent = 'Այս էլ․ հասցեով ուսանող չի գտնվել։';
-    return;
-  }
-  db.passwordResetRequests.push({
-    id: uid(),
-    studentId: st.id,
-    studentName: `${st.name} ${st.last}`,
-    email: st.email,
-    at: new Date().toLocaleString('hy-AM'),
-    resolved: false
-  });
-  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Գաղտնաբառի վերականգնման հարցում՝ ${st.name} ${st.last} (${st.email})` });
+  if (!st) { $('#m').textContent = 'Նշեք գրանցված էլ․ հասցեն։'; return; }
+  db.passwordResetRequests.push({ id: uid(), studentId: st.id, studentName: `${st.name} ${st.last}`, email: st.email, at: new Date().toLocaleString('hy-AM'), resolved: false });
   save();
   $('#m').textContent = '';
-  $('#rm_ok').textContent = 'Հարցումն ուղարկվեց օպերատորին/վարիչին։ Նոր գաղտնաբառը հաստատելուց հետո կկարողանաք մուտք գործել։';
+  $('#rm_ok').textContent = 'Վերականգնման հարցումն ուղարկվեց օպերատորին։';
 }
 
 function pickPhoto(el) {
@@ -1152,70 +1129,37 @@ function pickPhoto(el) {
   if (!f) return;
   const img = new Image();
   img.onload = () => {
-    const c = document.createElement('canvas');
-    c.width = 300;
-    c.height = 400;
+    const c = document.createElement('canvas'); c.width = 300; c.height = 400;
     const s = Math.max(300 / img.width, 400 / img.height);
     c.getContext('2d').drawImage(img, (300 - img.width * s) / 2, (400 - img.height * s) / 2, img.width * s, img.height * s);
     photo = c.toDataURL('image/jpeg', 0.82);
-    $('#pv').src = photo;
-    $('#pv').hidden = false;
+    if ($('#pv')) { $('#pv').src = photo; $('#pv').hidden = false; }
   };
   img.src = URL.createObjectURL(f);
 }
 
 async function doStudentLogin() {
-  const email = val('st_l_email').toLowerCase();
-  const pw = val('st_l_pass');
-  const h = await hash(pw);
+  const email = val('st_l_email').toLowerCase(), pw = val('st_l_pass'), h = await hash(pw);
   const st = db.students.find(s => s.email.toLowerCase() === email && s.pass === h);
-  if (!st) {
-    $('#m').textContent = 'Էլ․ հասցեն կամ գաղտնաբառը սխալ է։';
-    return;
-  }
-  if (isExpelled(st.id)) {
-    $('#m').textContent = 'Տվյալ ուսանողը հեռացվել է համալսարանից (95 և ավելի բացակայություն)։';
-    return;
-  }
+  if (!st) { $('#m').textContent = 'Էլ․ հասցեն կամ գաղտնաբառը սխալ է։'; return; }
+  if (isExpelled(st.id)) { $('#m').textContent = 'Ուսանողը հեռացվել է համալսարանից։'; return; }
   me = { role: 'student', id: st.id, name: `${st.name} ${st.last}` };
   go('cab');
 }
 
 async function doStudentRegister() {
   const st = {
-    id: uid(),
-    photo,
-    name: val('st_name'),
-    last: val('st_last'),
-    father: val('st_father'),
-    doc: val('st_doc'),
-    birth: val('st_birth'),
-    ssn: val('st_ssn'),
-    address: val('st_addr'),
-    phone: val('st_phone'),
-    sex: val('st_sex'),
-    citizen: val('st_cit'),
-    nation: val('st_nat'),
-    course: Number(val('st_course')) || 1,
-    year: val('st_year') || db.academicYear,
-    uni: val('st_uni') || UNI_NAME,
-    faculty: val('st_fac') || FACULTY_NAME,
-    dept: val('st_dept') || DEPT_NAME,
-    email: val('st_email').toLowerCase(),
-    archived: false
+    id: uid(), photo, name: val('st_name'), last: val('st_last'), father: val('st_father'), phone: val('st_phone'),
+    course: Number(val('st_course')) || 1, year: val('st_year') || db.academicYear,
+    uni: UNI_NAME, faculty: FACULTY_NAME, chair: CHAIR_NAME, dept: DEPT_NAME,
+    email: val('st_email').toLowerCase(), archived: false, transferredTo: ''
   };
   const pw = val('st_pass');
-  if (!st.name || !st.last || !st.email || pw.length < 8) {
-    $('#rm').textContent = 'Լրացրեք անունը, ազգանունը, էլ․ հասցեն և առնվազն 8 նիշանոց գաղտնաբառը։';
-    return;
-  }
-  if (db.students.some(x => x.email.toLowerCase() === st.email)) {
-    $('#rm').textContent = 'Այս էլ․ հասցեով ուսանող արդեն գրանցված է։';
-    return;
-  }
+  if (!st.name || !st.last || !st.email || pw.length < 8) { $('#rm').textContent = 'Լրացրեք պարտադիր դաշտերը։'; return; }
+  if (db.students.some(x => x.email.toLowerCase() === st.email)) { $('#rm').textContent = 'Այս էլ․ հասցեն արդեն գրանցված է։'; return; }
   st.pass = await hash(pw);
   db.students.push(st);
-  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Գրանցվեց նոր ուսանող՝ ${st.name} ${st.last} (${st.course}-րդ կուրս)` });
+  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Գրանցվեց ուսանող՝ ${st.name} ${st.last}` });
   save();
   me = { role: 'student', id: st.id, name: `${st.name} ${st.last}` };
   go('cab');
@@ -1224,293 +1168,229 @@ async function doStudentRegister() {
 function studentCabinetView() {
   const st = db.students.find(s => s.id === me.id);
   if (!st) return homeView();
-  if (isExpelled(st.id)) {
-    return `<div class="card"><h2 class="msg">Տվյալ ուսանողը հեռացվել է համալսարանից</h2><p>Բացակայությունների քանակը հասել է 95-ի։ Մուտքը դեպի անձնական էջ արգելափակված է։</p></div>`;
-  }
-
   const myGrades = db.grades.filter(g => g.studentId === st.id);
   const myAtt = db.attendance.filter(a => a.studentId === st.id);
   const activeSubs = db.subjects.filter(s => !s.archived);
   const sem = autoSemester(calDateStr);
 
-  const semSummaryRows = activeSubs.map(sub => {
+  const rows = activeSubs.map(sub => {
     const gs = myGrades.filter(g => g.subject === sub.name && !g.checkedOnly && !Number.isNaN(Number(g.score))).map(g => Number(g.score));
     const hasCheckedOnly = myGrades.some(g => g.subject === sub.name && g.checkedOnly);
     const avg = gs.length ? Math.floor(gs.reduce((a, b) => a + b, 0) / gs.length) : null;
-    const pCnt = myAtt.filter(a => a.subject === sub.name && a.status === 'present').length;
-    const aCnt = myAtt.filter(a => a.subject === sub.name && a.status === 'absent').length;
-    return { sub: sub.name, avg, hasCheckedOnly, pCnt, aCnt };
+    return { sub: sub.name, avg, hasCheckedOnly, pCnt: myAtt.filter(a => a.subject === sub.name && a.status === 'present').length, aCnt: myAtt.filter(a => a.subject === sub.name && a.status === 'absent').length };
   });
-
-  const validAvgs = semSummaryRows.map(r => r.avg).filter(n => n !== null);
-  const totalMog = validAvgs.length ? Math.floor(validAvgs.reduce((a, b) => a + b, 0) / validAvgs.length) : null;
+  const validAvgs = rows.map(r => r.avg).filter(n => n !== null);
+  const mog = validAvgs.length ? Math.floor(validAvgs.reduce((a, b) => a + b, 0) / validAvgs.length) : null;
 
   return `
     <div class="student-full-ui">
       ${buildScheduleCalendarBlock(st.id)}
-
       <div class="card">
-        <h2>Ուսանողի անձնական էջ — ${esc(st.name)} ${esc(st.last)}</h2>
+        <h2>Ուսանողի անձնական էջ</h2>
         <div class="flex-head">
           ${st.photo ? `<img class="photo" src="${esc(st.photo)}" alt="Ուսանողի նկար">` : ''}
           <div>
-            <div><b>Ուսումնական հաստատություն՝</b> ${esc(st.uni || UNI_NAME)}</div>
-            <div><b>Մասնագիտություն / Բաժին՝</b> ${esc(SPECIALTY_NAME)} / ${esc(st.dept || DEPT_NAME)}</div>
-            <div><b>Ֆակուլտետ / Ամբիոն՝</b> ${esc(st.faculty || FACULTY_NAME)} / ${esc(DEPT_NAME)}</div>
-            <div><b>Կուրս, Կիսամյակ և Ուս․ տարի՝</b> ${st.course}-րդ կուրս | ${esc(sem.label)} | ${esc(st.year)}</div>
-            <div style="margin-top:6px">
-              <b>Ներկա / Բացակա՝</b>
-              <span class="att-dot att-p">Ն</span> ${presentCount(st.id)}
-              <span class="att-dot att-a">Բ</span> ${absentCount(st.id)} / 95
-            </div>
-            <div style="margin-top:6px"><b>Միջինացված ՄՈԳ՝</b> ${scoreBadge(totalMog)}</div>
+            <div><b>Ուսանող՝</b> ${esc(st.name)} ${esc(st.last)} ${esc(st.father || '')}</div>
+            <div><b>Ուսհաստատություն՝</b> ${esc(UNI_NAME)}</div>
+            <div><b>Ֆակուլտետ / Ամբիոն՝</b> ${esc(FACULTY_NAME)} / ${esc(CHAIR_NAME)}</div>
+            <div><b>Մասնագիտություն՝</b> ${esc(SPECIALTY_NAME)}</div>
+            <div><b>Կուրս / Կիսամյակ / Ուստարի՝</b> ${st.course}-րդ կուրս • ${esc(sem.label)} • ${esc(st.year)}</div>
+            <div style="margin-top:6px"><span class="att-dot att-p">Ն</span> ${presentCount(st.id)} &nbsp; <span class="att-dot att-a">Բ</span> ${absentCount(st.id)} &nbsp; <b>ՄՈԳ՝</b> ${scoreBadge(mog)}</div>
           </div>
         </div>
+        <h3>Անձնական տվյալների թարմացում</h3>
+        <div class="row">
+          ${inp('ed_st_name', 'Անուն', 'text', st.name)}
+          ${inp('ed_st_last', 'Ազգանուն', 'text', st.last)}
+          ${inp('ed_st_father', 'Հայրանուն', 'text', st.father || '')}
+          <div><label>Թարմացնել 3×4 նկարը</label><input type="file" accept="image/*" onchange="pickPhoto(this)"></div>
+        </div>
+        <button onclick="updateMyProfile()">Պահպանել անձնական տվյալները</button>
+        <button class="b" onclick="triggerPrint()">Արտածել PDF / Տպագրել</button>
 
-        <h3>Գնահատականներ ըստ առարկաների</h3>
+        <h3 style="margin-top:16px">Գնահատականներ</h3>
         <table>
-          <thead><tr><th>Առարկա</th><th>Գնահատական / Միջին</th><th>Ներկա / Բացակա</th></tr></thead>
+          <thead><tr><th>Առարկա</th><th>Գնահատական</th><th>Ներկա / Բացակա</th></tr></thead>
           <tbody>
-            ${semSummaryRows.map(r => `
-              <tr>
-                <td><b>${esc(r.sub)}</b></td>
-                <td>${r.avg !== null ? scoreBadge(r.avg) : (r.hasCheckedOnly ? scoreBadge('ՍՏՈՒԳՎԱԾ') : scoreBadge(null))}</td>
-                <td><span class="att-dot att-p">Ն</span> ${r.pCnt} &nbsp; <span class="att-dot att-a">Բ</span> ${r.aCnt}</td>
-              </tr>
-            `).join('')}
+            ${rows.map(r => `<tr><td><b>${esc(r.sub)}</b></td><td>${r.avg !== null ? scoreBadge(r.avg) : (r.hasCheckedOnly ? scoreBadge('ՍՏՈՒԳՎԱԾ') : '—')}</td><td><span class="att-dot att-p">Ն</span> ${r.pCnt} <span class="att-dot att-a">Բ</span> ${r.aCnt}</td></tr>`).join('')}
           </tbody>
         </table>
-
-        <div class="np" style="margin-top:14px">
-          <button class="b" onclick="triggerPrint()">Արտածել PDF / Տպագրել գնահատականները</button>
-        </div>
       </div>
     </div>
 
     <div class="print-only-sheet">
-      <h2 style="margin-top:0">${esc(st.name)} ${esc(st.last)} — Գնահատականներ</h2>
-      <p><b>${esc(sem.label)}</b> • ${esc(st.year)} • ${st.course}-րդ կուրս</p>
+      <div class="a4-header">
+        <div style="font-size:15px;font-weight:700">${esc(UNI_NAME)}</div>
+        <div style="font-size:12.5px">Ֆակուլտետ՝ ${esc(FACULTY_NAME)}</div>
+        <div style="font-size:12.5px">Ամբիոն՝ ${esc(CHAIR_NAME)} • Մասնագիտություն՝ ${esc(SPECIALTY_NAME)}</div>
+      </div>
+      <div class="a4-meta">
+        <div><b>Ուսանող՝</b> ${esc(st.name)} ${esc(st.last)} ${esc(st.father || '')}</div>
+        <div><b>Ուստարի՝</b> ${esc(st.year)}</div>
+        <div><b>Կուրս՝</b> ${st.course}-րդ կուրս</div>
+        <div><b>Կիսամյակ՝</b> ${esc(sem.label)}</div>
+      </div>
       <table>
         <thead><tr><th>Առարկա</th><th>Գնահատական</th></tr></thead>
         <tbody>
-          ${semSummaryRows.map(r => `
-            <tr>
-              <td><b>${esc(r.sub)}</b></td>
-              <td>${r.avg !== null ? scoreBadge(r.avg) : (r.hasCheckedOnly ? scoreBadge('ՍՏՈՒԳՎԱԾ') : '—')}</td>
-            </tr>
-          `).join('')}
+          ${rows.map(r => `<tr><td><b>${esc(r.sub)}</b></td><td>${r.avg !== null ? scoreBadge(r.avg) : (r.hasCheckedOnly ? scoreBadge('ՍՏՈՒԳՎԱԾ') : '—')}</td></tr>`).join('')}
         </tbody>
       </table>
-      <p style="margin-top:14px;font-size:16px"><b>ՄՈԳ (Միջինացված գնահատական)՝</b> ${scoreBadge(totalMog)}</p>
+      <p style="margin-top:14px;font-size:16px"><b>Միջինացված գնահատական (ՄՈԳ)՝</b> ${scoreBadge(mog)}</p>
       <div class="print-footer"></div>
     </div>
   `;
+}
+
+function updateMyProfile() {
+  const st = db.students.find(s => s.id === me.id);
+  if (!st) return;
+  st.name = val('ed_st_name') || st.name;
+  st.last = val('ed_st_last') || st.last;
+  st.father = val('ed_st_father');
+  if (photo) st.photo = photo;
+  me.name = `${st.name} ${st.last}`;
+  save();
+  render();
 }
 
 function staffCabinetView() {
   const isAdmin = me.role === 'admin';
-  const curDoc = db.doctors.find(d => d.id === me.id);
-  const mySubject = isAdmin ? (db.subjects.find(s => !s.archived)?.name || 'Ընդհանուր հոգեբանություն') : (curDoc ? curDoc.spec : '');
   const activeSubs = db.subjects.filter(s => !s.archived);
-  const activeStudents = db.students.filter(s => !s.archived && !isExpelled(s.id));
-
+  const activeStudents = db.students.filter(s => !s.archived && !isExpelled(s.id) && !s.transferredTo);
   const editing = editEntryId ? db.unifiedEntries.find(e => e.id === editEntryId) : null;
-  const selSubForDates = editing ? editing.subject : (mySubject || (activeSubs[0] && activeSubs[0].name) || 'Ընդհանուր հոգեբանություն');
-  const selSemForDates = editing ? (editing.semCode || autoSemester(calDateStr).code) : autoSemester(calDateStr).code;
-  const schedDates = getSemesterDatesForSubject(selSubForDates, selSemForDates);
-  const curDateVal = editing ? editing.date : (schedDates.includes(calDateStr) ? calDateStr : (schedDates[0] || calDateStr));
-
+  const stEdit = editStudentId ? db.students.find(s => s.id === editStudentId) : null;
   const pendingResets = db.passwordResetRequests.filter(r => !r.resolved);
 
   return `
-    <div class="card np">
-      <h2>${isAdmin ? 'Վարչական էջ — Վարիչ / Օպերատոր' : `Դասախոսի վարչական էջ — ${esc(me.name)}`}</h2>
-      <p><b>Բուհ՝</b> ${esc(UNI_NAME)} | <b>Մասնագիտություն / Բաժին՝</b> ${esc(SPECIALTY_NAME)} / ${esc(DEPT_NAME)} | <b>Ֆակուլտետ / Ամբիոն՝</b> ${esc(FACULTY_NAME)} / ${esc(DEPT_NAME)}</p>
-
+    <div class="card staff-hide-print">
+      <h2>Վարչական էջ — ${esc(me.name)}</h2>
+      <div class="meta-grid">
+        <div class="meta-item"><b>Համալսարան</b>${esc(UNI_NAME)}</div>
+        <div class="meta-item"><b>Ֆակուլտետ</b>${esc(FACULTY_NAME)}</div>
+        <div class="meta-item"><b>Ամբիոն</b>${esc(CHAIR_NAME)}</div>
+        <div class="meta-item"><b>Մասնագիտություն / Ուստարի</b>${esc(SPECIALTY_NAME)} • ${esc(db.academicYear)}</div>
+      </div>
       <div class="row">
-        ${opt('yr_sel', 'Ուսումնական տարի', ['2026-2027', '2027-2028', '2028-2029', '2029-2030'], db.academicYear)}
-        ${opt('sem_close_sel', 'Կիսամյակ', [['sem1', '1-ին կիսամյակ (Սեպտեմբեր – Դեկտեմբեր)'], ['sem2', '2-րդ կիսամյակ (Հունվար – Մայիս)']], selSemForDates)}
+        ${opt('yr_sel', 'Ուստարի', ['2026-2027', '2027-2028', '2028-2029'], db.academicYear)}
+        ${opt('sem_close_sel', 'Կիսամյակ', [['sem1', '1-ին կիսամյակ'], ['sem2', '2-րդ կիսամյակ']])}
       </div>
       <button class="b" onclick="saveYearAndSemester()">Պահպանել ուստարին և հաստատել կիսամյակը</button>
-      <button onclick="advanceCourseYear()">Անցնել հաջորդ ուստարի / Կուրսի տեղափոխում</button>
-      <p class="ok" id="sm"></p>
+      <button onclick="advanceCourseYear()">Կուրսի տեղափոխում</button>
     </div>
 
     ${isAdmin && pendingResets.length ? `
-      <div class="card np">
+      <div class="card staff-hide-print">
         <h3>Գաղտնաբառի վերականգնման հարցումներ</h3>
-        ${pendingResets.map(r => `
-          <div class="item-box">
-            <div><b>${esc(r.studentName)}</b> (${esc(r.email)}) • <small>${esc(r.at)}</small></div>
-            <div class="row">
-              ${inp('rst_pw_' + r.id, 'Նոր գաղտնաբառ (8+ նիշ)', 'password', '')}
-            </div>
-            <button onclick="resolvePasswordReset('${r.id}', '${r.studentId}')">Վերականգնել գաղտնաբառը</button>
-          </div>
-        `).join('')}
+        ${pendingResets.map(r => `<div class="item-box"><b>${esc(r.studentName)}</b> (${esc(r.email)}) ${inp('rst_pw_' + r.id, 'Նոր գաղտնաբառ', 'password')} <button onclick="resolvePasswordReset('${r.id}','${r.studentId}')">Վերականգնել</button></div>`).join('')}
       </div>
     ` : ''}
 
-    <div class="card np">
-      <h3>${editing ? 'Խմբագրել գրառումը' : 'Ուսումնական պլան, Դասի նյութ, Գնահատում և Հաճախելիություն (Միասնական դաշտ)'}</h3>
+    <div class="card staff-hide-print">
+      <h3>Շաբաթական դասացուցակի կառավարում (Օպերատոր / Վարիչ)</h3>
       <div class="row">
-        ${opt('u_sub', 'Առարկա', activeSubs.map(s => s.name), selSubForDates)}
-        ${opt('u_date', 'Ամսաթիվ (ըստ դասացուցակի և կիսամյակի)', schedDates.length ? schedDates : [curDateVal], curDateVal)}
-        ${opt('u_st', 'Ուսանող', activeStudents.map(s => [s.id, `${s.name} ${s.last}`]), editing ? editing.studentId : (activeStudents[0] ? activeStudents[0].id : ''))}
-        ${opt('u_spec', 'Ստուգման / Քննության նշում', [
-          ['', 'Սովորական դաս'],
-          ['AS', 'ԱՍ — Ամփոփիչ ստուգում (կարմիր)'],
-          ['MS', 'ՄՍ — Միջանկյալ ստուգում (կարմիր)'],
-          ['ST', 'ՍՏ — Ստուգարք (կարմիր)'],
-          ['EXAM_GREEN', 'ՔՆՆՈՒԹՅՈՒՆ (կանաչ)']
-        ], editing ? (editing.specCode || '') : '')}
+        ${opt('sch_dow', 'Շաբաթվա օր', [['1','Երկուշաբթի'],['2','Երեքշաբթի'],['3','Չորեքշաբթի'],['4','Հինգշաբթի'],['5','Ուրբաթ'],['6','Շաբաթ']])}
+        ${opt('sch_slot', 'Ժամ (գրաֆիկ)', [['1','1-ին ժամ (09:30-10:50)'],['2','2-րդ ժամ (11:00-12:20)'],['3','3-րդ ժամ (12:50-14:10)'],['4','4-րդ ժամ (14:20-15:40)']])}
+        ${opt('sch_sub', 'Առարկա', activeSubs.map(s => s.name))}
       </div>
+      <button class="b" onclick="addScheduleSlot()">Ավելացնել / Թարմացնել ժամը դասացուցակում</button>
+    </div>
 
+    <div class="card staff-hide-print">
+      <h3>${editing ? 'Խմբագրել գրառումը' : 'Ուսումնական պլան, Դասի նյութ, Գնահատում և Հաճախելիություն'}</h3>
+      <div class="row">
+        ${opt('u_sub', 'Առարկա', activeSubs.map(s => s.name), editing ? editing.subject : '')}
+        ${inp('u_date', 'Ամսաթիվ (ընտրեք օրացույցից)', 'date', editing ? editing.date : calDateStr)}
+        ${opt('u_st', 'Ուսանող', activeStudents.map(s => [s.id, `${s.name} ${s.last}`]), editing ? editing.studentId : '')}
+        ${opt('u_spec', 'Նշում', [['','Սովորական դաս'],['AS','ԱՍ — Ամփոփիչ ստուգում'],['MS','ՄՍ — Միջանկյալ ստուգում'],['ST','ՍՏ — Ստուգարք'],['EXAM_GREEN','ՔՆՆՈՒԹՅՈՒՆ']], editing ? (editing.specCode || '') : '')}
+      </div>
       <div class="row">
         ${inp('u_topic', 'Ուսումնական թեմա', 'text', editing ? editing.topic : '')}
-        ${inp('u_goal', 'Նպատակ', 'text', editing ? (editing.goal || '') : '')}
-        ${inp('u_task', 'Խնդիր', 'text', editing ? (editing.task || '') : '')}
-        ${inp('u_outcome', 'Վերջնարդյունք', 'text', editing ? (editing.outcome || '') : '')}
-      </div>
-
-      <div class="row">
         ${inp('u_hw', 'Տնային առաջադրանք', 'text', editing ? (editing.homework || '') : '')}
-        ${inp('u_mat', 'Ուսումնասիրվող նյութ', 'text', editing ? (editing.material || '') : '')}
-        ${inp('u_score', 'Գնահատական (0–100)', 'number', editing && !editing.checkedOnly ? (editing.score ?? '') : '', 'min="0" max="100"')}
-        ${opt('u_att', 'Հաճախելիություն (Ներկա / Բացակա)', [['present', 'Ներկա'], ['absent', 'Բացակա']], editing ? (editing.att || 'present') : 'present')}
+        ${inp('u_score', 'Գնահատական (կամ թողեք դատարկ)', 'number', editing && !editing.checkedOnly ? (editing.score ?? '') : '', 'min="0" max="100"')}
+        ${opt('u_att', 'Հաճախելիություն', [['present','Ներկա'],['absent','Բացակա']], editing ? (editing.att || 'present') : 'present')}
       </div>
-
       <div class="row">
-        ${inp('u_desc', 'Գնահատման բնութագիր', 'text', editing ? (editing.desc || '') : '')}
-        ${opt('u_checked', 'Ստուգված նշում (առանց թվային գնահատականի)', [['no', 'Ոչ'], ['yes', 'Ստուգված']], editing && editing.checkedOnly ? 'yes' : 'no')}
+        ${opt('u_checked', 'Ստուգված նշում', [['no','Ոչ'],['yes','Ստուգված']], editing && editing.checkedOnly ? 'yes' : 'no')}
       </div>
-
       <button onclick="saveUnifiedEntry()">${editing ? 'Պահպանել փոփոխությունը' : 'Պահպանել'}</button>
-      ${editing ? `<button class="ghost" onclick="cancelEditEntry()">Չեղարկել խմբագրումը</button>` : ''}
-      <p class="msg" id="um"></p>
-
-      <h3 style="margin-top:20px">Լրացված գրառումների կառավարում (Խմբագրել / Արխիվացնել / Ջնջել)</h3>
-      <table>
-        <thead><tr><th>Ամսաթիվ</th><th>Առարկա / Թեմա</th><th>Գնահատական / Ներկա-Բացակա</th><th>Գործողություններ</th></tr></thead>
-        <tbody>
-          ${db.unifiedEntries.filter(e => !e.archived).slice().reverse().map(e => {
-            const stObj = db.students.find(s => s.id === e.studentId);
-            return `<tr class="${specialRowClass(e.specCode)}">
-              <td><b>${esc(e.date)}</b></td>
-              <td><b>${esc(e.subject)}</b> — ${esc(e.topic)}${stObj ? `<br><small>Ուսանող՝ ${esc(stObj.name)} ${esc(stObj.last)}</small>` : ''}</td>
-              <td>
-                ${e.checkedOnly ? scoreBadge('ՍՏՈՒԳՎԱԾ') : (e.score !== '' ? scoreBadge(e.score) : '—')}
-                <span class="att-dot ${e.att === 'absent' ? 'att-a' : 'att-p'}">${e.att === 'absent' ? 'Բ' : 'Ն'}</span>
-              </td>
-              <td>
-                <button class="b" onclick="startEditEntry('${e.id}')">Խմբագրել</button>
-                <button class="ghost" onclick="archiveEntry('${e.id}')">Արխիվացնել</button>
-                <button class="r" onclick="deleteEntry('${e.id}')">Ջնջել</button>
-              </td>
-            </tr>`;
-          }).join('') || '<tr><td colspan="4">Գրառումներ դեռ չկան։</td></tr>'}
-        </tbody>
-      </table>
+      ${editing ? `<button class="ghost" onclick="editEntryId=null;render()">Չեղարկել</button>` : ''}
     </div>
 
-    <div class="card np">
-      <h3>Ուսանողի ավելացում և ցանկ</h3>
-      <div class="row">
-        ${inp('add_st_name', 'Անուն')}
-        ${inp('add_st_last', 'Ազգանուն')}
-        ${inp('add_st_email', 'Էլ․ հասցե', 'email')}
-        ${opt('add_st_course', 'Կուրս', [['1','1-ին կուրս'],['2','2-րդ կուրս'],['3','3-րդ կուրս'],['4','4-րդ կուրս']], '1')}
-      </div>
-      <button onclick="addStudentByStaff()">Ավելացնել ուսանող</button>
+    <div class="card staff-hide-print">
+      <h3>Ուսանողների կառավարում (Խմբագրել / Տեղափոխել / Արխիվացնել / Ջնջել)</h3>
+      ${stEdit ? `
+        <div class="item-box">
+          <div class="row">
+            ${inp('ed_s_name', 'Անուն', 'text', stEdit.name)}
+            ${inp('ed_s_last', 'Ազգանուն', 'text', stEdit.last)}
+            ${inp('ed_s_tr', 'Տեղափոխվել է այլ ուսհաստատություն', 'text', stEdit.transferredTo || '')}
+          </div>
+          <button onclick="saveStudentEdit('${stEdit.id}')">Պահպանել</button>
+          <button class="ghost" onclick="editStudentId=null;render()">Չեղարկել</button>
+        </div>
+      ` : ''}
       <table>
-        <thead><tr><th>Ուսանող</th><th>Կուրս / Տարի</th><th>Ներկա / Բացակա</th><th>Կարգավիճակ</th></tr></thead>
+        <thead><tr><th>Ուսանող</th><th>Կուրս</th><th>Ն/Բ</th><th>Գործողություններ</th></tr></thead>
         <tbody>
-          ${db.students.map(s => {
-            const exp = isExpelled(s.id);
-            return `<tr>
-              <td><b>${esc(s.name)} ${esc(s.last)}</b> (${esc(s.email)})</td>
-              <td>${s.course}-րդ կուրս • ${esc(s.year)}</td>
-              <td><span class="att-dot att-p">Ն</span> ${presentCount(s.id)} <span class="att-dot att-a">Բ</span> ${absentCount(s.id)}</td>
-              <td>${exp ? '<span class="msg">Հեռացվել է համալսարանից (95+ բացակա)</span>' : (s.archived ? 'Արխիվացված' : 'Ակտիվ')}</td>
-            </tr>`;
-          }).join('') || '<tr><td colspan="4">Ուսանողներ դեռ չկան։</td></tr>'}
-        </tbody>
-      </table>
-    </div>
-
-    <div class="card np">
-      <h3>Նոր առարկայական ցանկի ավելացում և առարկաների կառավարում</h3>
-      <div class="row">
-        ${inp('new_sub_name', 'Նոր առարկայի անվանում')}
-        ${opt('new_sub_course', 'Կուրս', [['1','1-ին կուրս'],['2','2-րդ կուրս'],['3','3-րդ կուրս'],['4','4-րդ կուրս']], '1')}
-        ${inp('new_sub_doc', 'Դասախոսի անուն', 'text', me.name)}
-        ${inp('new_sub_year', 'Ուսումնական տարի', 'text', db.academicYear)}
-      </div>
-      <div class="row">
-        ${opt('new_sub_status', 'Կարգավիճակ', [['Ակտիվ', 'Ակտիվ'], ['Արխիվացված', 'Արխիվացված']])}
-        ${inp('new_sub_login', 'Դասախոսի մուտքանուն', 'text', '')}
-        ${inp('new_sub_pass', 'Դասախոսի գաղտնաբառ (8+ նիշ)', 'password', DEFAULT_PASS)}
-      </div>
-      <button onclick="addSubjectFull()">Ավելացնել առարկան և դասախոսի տվյալները</button>
-
-      <table>
-        <thead><tr><th>Առարկա</th><th>Կուրս / Տարի / Դասախոս</th><th>Կարգավիճակ</th><th>Գործողություն</th></tr></thead>
-        <tbody>
-          ${db.subjects.map(s => `
+          ${db.students.map(s => `
             <tr>
-              <td><b>${esc(s.name)}</b></td>
-              <td>${s.course}-րդ կուրս • ${esc(s.year)} • ${esc(s.doctorName || '')}</td>
-              <td>${s.archived ? 'Արխիվացված' : esc(s.status || 'Ակտիվ')}</td>
+              <td><b>${esc(s.name)} ${esc(s.last)}</b></td>
+              <td>${s.course}-րդ կուրս</td>
+              <td><span class="att-dot att-p">Ն</span>${presentCount(s.id)} <span class="att-dot att-a">Բ</span>${absentCount(s.id)}</td>
               <td>
-                <button class="${s.archived ? '' : 'r'}" onclick="toggleSubjectArchive('${s.id}')">${s.archived ? 'Վերականգնել' : 'Արխիվացնել'}</button>
-                <button class="r" onclick="deleteSubject('${s.id}')">Ջնջել</button>
+                <button class="b" onclick="editStudentId='${s.id}';render()">Խմբագրել / Տեղափոխել</button>
+                <button class="r" onclick="deleteStudent('${s.id}')">Ջնջել</button>
               </td>
             </tr>
-          `).join('')}
+          `).join('') || '<tr><td colspan="4">Ուսանողներ չկան։</td></tr>'}
         </tbody>
       </table>
-
-      <div style="margin-top:16px">
-        <button class="b" onclick="backupJson()">Ներբեռնել պահուստային JSON</button>
-        <label>Վերականգնել պահուստային JSON ֆայլից</label>
-        <input type="file" accept=".json" onchange="restoreJson(this)">
-        <button class="ghost" onclick="triggerPrint()">Արտածել PDF / Տպագրել</button>
-      </div>
-      <div class="print-footer"></div>
     </div>
+    ${tab === 'tests' ? publicSectionContent() : ''}
   `;
+}
+
+function addScheduleSlot() {
+  const dow = Number(val('sch_dow'));
+  const slot = Number(val('sch_slot'));
+  const subject = val('sch_sub');
+  if (!db.schedule[dow]) db.schedule[dow] = [];
+  db.schedule[dow] = db.schedule[dow].filter(x => x.slot !== slot);
+  db.schedule[dow].push({ slot, subject });
+  db.schedule[dow].sort((a, b) => a.slot - b.slot);
+  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Դասացուցակի թարմացում՝ ${DAY_NAMES[dow]}, ${slot}-ին ժամ՝ ${subject}` });
+  save();
+  render();
+}
+
+function saveStudentEdit(id) {
+  const s = db.students.find(x => x.id === id);
+  if (!s) return;
+  s.name = val('ed_s_name') || s.name;
+  s.last = val('ed_s_last') || s.last;
+  s.transferredTo = val('ed_s_tr');
+  editStudentId = null;
+  save();
+  render();
+}
+function deleteStudent(id) {
+  db.students = db.students.filter(s => s.id !== id);
+  save();
+  render();
 }
 
 function saveYearAndSemester() {
   db.academicYear = val('yr_sel') || '2026-2027';
-  const semKey = val('sem_close_sel');
-  db.semesterClosed[semKey] = true;
-  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Հաստատվեց կիսամյակը (${semKey}) և ուստարին՝ ${db.academicYear}` });
-  save();
-  render();
-  if ($('#sm')) $('#sm').textContent = 'Ուստարին պահպանված է, կիսամյակը՝ հաստատված։';
+  db.semesterClosed[val('sem_close_sel')] = true;
+  save(); render();
 }
-
 function advanceCourseYear() {
-  const parts = db.academicYear.split('-').map(Number);
-  if (parts.length === 2 && !Number.isNaN(parts[0]) && !Number.isNaN(parts[1])) {
-    db.academicYear = `${parts[0] + 1}-${parts[1] + 1}`;
-  }
-  db.students.forEach(s => {
-    if (s.archived || isExpelled(s.id)) return;
-    if (s.course < 4) {
-      s.course += 1;
-      s.year = db.academicYear;
-    } else {
-      s.archived = true;
-      s.year = `${s.year} (Ավարտական / Արխիվացված)`;
-    }
-  });
-  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Կատարվեց կուրսի տեղափոխում նոր ուստարվա՝ ${db.academicYear}` });
-  save();
-  render();
+  const p = db.academicYear.split('-').map(Number);
+  if (p.length === 2) db.academicYear = `${p[0] + 1}-${p[1] + 1}`;
+  db.students.forEach(s => { if (!s.archived && !s.transferredTo && s.course < 4) s.course++; });
+  save(); render();
 }
-
 async function resolvePasswordReset(reqId, studentId) {
   const pw = val('rst_pw_' + reqId);
   if (!pw || pw.length < 8) return;
@@ -1518,245 +1398,34 @@ async function resolvePasswordReset(reqId, studentId) {
   const reqObj = db.passwordResetRequests.find(r => r.id === reqId);
   if (st) st.pass = await hash(pw);
   if (reqObj) reqObj.resolved = true;
-  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Վերականգնվեց ուսանողի գաղտնաբառը՝ ${st ? st.name + ' ' + st.last : studentId}` });
-  save();
-  render();
-}
-
-function startEditEntry(id) {
-  editEntryId = id;
-  render();
-}
-
-function cancelEditEntry() {
-  editEntryId = null;
-  render();
+  save(); render();
 }
 
 function saveUnifiedEntry() {
-  const subject = val('u_sub');
-  const dateStr = val('u_date') || calDateStr;
-  const studentId = val('u_st');
-  const specCode = val('u_spec');
-  const topic = val('u_topic');
-  const goal = val('u_goal');
-  const task = val('u_task');
-  const outcome = val('u_outcome');
-  const homework = val('u_hw');
-  const material = val('u_mat');
-  const checkedOnly = val('u_checked') === 'yes';
-  const rawScore = val('u_score');
+  const subject = val('u_sub'), dateStr = val('u_date') || calDateStr, studentId = val('u_st');
+  const specCode = val('u_spec'), topic = val('u_topic'), homework = val('u_hw');
+  const checkedOnly = val('u_checked') === 'yes', rawScore = val('u_score');
   const score = checkedOnly || rawScore === '' ? '' : Number(rawScore);
   const att = val('u_att');
-  const desc = val('u_desc');
-
-  if (!checkedOnly && rawScore !== '' && (Number.isNaN(score) || score < 0 || score > 100)) {
-    $('#um').textContent = 'Գնահատականը պետք է լինի 0–100 միջակայքում։';
-    return;
-  }
 
   calDateStr = dateStr;
-  const semObj = autoSemester(dateStr);
-
-  if (editEntryId) {
-    const idx = db.unifiedEntries.findIndex(e => e.id === editEntryId);
-    if (idx !== -1) {
-      db.unifiedEntries[idx] = Object.assign(db.unifiedEntries[idx], {
-        subject, date: dateStr, semCode: semObj.code, studentId, specCode,
-        topic, goal, task, outcome, homework, material, checkedOnly, score, att, desc,
-        by: me.name
-      });
-    }
-    db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Խմբագրվեց գրառումը (${dateStr})՝ ${subject}` });
-    editEntryId = null;
-  } else {
-    db.unifiedEntries.push({
-      id: uid(),
-      subject, date: dateStr, semCode: semObj.code, studentId, specCode,
-      topic: topic || 'Ընթացիկ թեմա', goal, task, outcome, homework, material,
-      checkedOnly, score, att, desc, archived: false, by: me.name
-    });
-    db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Պահպանվեց նոր գրառում (${dateStr})՝ ${subject} (${att === 'absent' ? 'Բացակա' : 'Ներկա'})` });
-  }
-
+  db.unifiedEntries.push({ id: uid(), subject, date: dateStr, studentId, specCode, topic, homework, checkedOnly, score, att, archived: false, by: me.name });
   if (studentId) {
     db.grades = db.grades.filter(g => !(g.studentId === studentId && g.subject === subject && g.date === dateStr));
     if (checkedOnly || score !== '') {
-      db.grades.push({
-        id: uid(),
-        studentId,
-        subject,
-        topic: topic || 'Գնահատում',
-        score: checkedOnly ? 0 : score,
-        checkedOnly,
-        desc,
-        date: dateStr,
-        by: me.name
-      });
+      db.grades.push({ id: uid(), studentId, subject, topic, score: checkedOnly ? 0 : score, checkedOnly, date: dateStr, by: me.name });
     }
     db.attendance = db.attendance.filter(a => !(a.studentId === studentId && a.subject === subject && a.date === dateStr));
-    if (att) {
-      db.attendance.push({ id: uid(), studentId, subject, date: dateStr, status: att, by: me.name });
-    }
+    if (att) db.attendance.push({ id: uid(), studentId, subject, date: dateStr, status: att, by: me.name });
   }
-
-  save();
-  render();
-}
-
-function archiveEntry(id) {
-  const en = db.unifiedEntries.find(e => e.id === id);
-  if (!en) return;
-  en.archived = true;
-  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Արխիվացվեց գրառումը (${en.date})՝ ${en.subject}` });
-  save();
-  render();
-}
-
-function deleteEntry(id) {
-  db.unifiedEntries = db.unifiedEntries.filter(e => e.id !== id);
-  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Ջնջվեց գրառումը (ID: ${id})` });
-  save();
-  render();
-}
-
-function addStudentByStaff() {
-  const name = val('add_st_name');
-  const last = val('add_st_last');
-  const email = val('add_st_email').toLowerCase();
-  const course = Number(val('add_st_course')) || 1;
-  if (!name || !last || !email) return;
-  if (db.students.some(s => s.email.toLowerCase() === email)) return;
-  db.students.push({
-    id: uid(),
-    name,
-    last,
-    email,
-    course,
-    year: db.academicYear,
-    uni: UNI_NAME,
-    faculty: FACULTY_NAME,
-    dept: DEPT_NAME,
-    archived: false,
-    pass: ''
-  });
-  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Ավելացվեց ուսանող՝ ${name} ${last} (${course}-րդ կուրս)` });
-  save();
-  render();
-}
-
-async function addSubjectFull() {
-  const name = val('new_sub_name');
-  const course = Number(val('new_sub_course')) || 1;
-  const doctorName = val('new_sub_doc');
-  const year = val('new_sub_year') || db.academicYear;
-  const status = val('new_sub_status') || 'Ակտիվ';
-  const login = val('new_sub_login').toLowerCase();
-  const pw = val('new_sub_pass');
-  if (!name) return;
-
-  db.subjects.push({
-    id: uid(),
-    name,
-    course,
-    doctorName,
-    year,
-    status,
-    archived: status === 'Արխիվացված'
-  });
-
-  if (login && pw.length >= 8 && !db.doctors.some(d => d.login.toLowerCase() === login)) {
-    db.doctors.push({
-      id: uid(),
-      name: doctorName || name,
-      spec: name,
-      login,
-      pass: await hash(pw),
-      off: false
-    });
-  }
-
-  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Ավելացվեց առարկա՝ ${name} (${course}-րդ կուրս, ${year})` });
-  save();
-  render();
+  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Գրանցվեց ${dateStr}՝ ${subject} (${att === 'absent' ? 'Բացակա' : 'Ներկա'})` });
+  save(); render();
 }
 
 function toggleSubjectArchive(id) {
   const sub = db.subjects.find(s => s.id === id);
-  if (!sub) return;
-  sub.archived = !sub.archived;
-  sub.status = sub.archived ? 'Արխիվացված' : 'Ակտիվ';
-  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Առարկայի կարգավիճակի փոփոխություն՝ ${sub.name} (${sub.status})` });
-  save();
-  render();
+  if (sub) { sub.archived = !sub.archived; save(); render(); }
 }
-
-function deleteSubject(id) {
-  db.subjects = db.subjects.filter(s => s.id !== id);
-  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Ջնջվեց առարկան (ID: ${id})` });
-  save();
-  render();
-}
-
-function addNetworkPost() {
-  const text = val('np_txt');
-  if (!text || !me) return;
-  db.networkPosts.push({
-    id: uid(),
-    author: me.name,
-    roleLabel: me.role === 'admin' ? 'Վարիչ' : (me.role === 'doctor' ? 'Դասախոս' : 'Ուսանող'),
-    text,
-    at: new Date().toLocaleString('hy-AM')
-  });
-  save();
-  render();
-}
-
-function addTest() {
-  const title = val('ts_title');
-  const questions = val('ts_q');
-  if (!title || !questions || !me) return;
-  db.tests.push({
-    id: uid(),
-    title,
-    subject: val('ts_sub'),
-    questions,
-    by: me.name,
-    at: new Date().toLocaleString('hy-AM')
-  });
-  save();
-  render();
-}
-
-function backupJson() {
-  const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `usanogh-am-backup-${toIsoDate(new Date())}.json`;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-}
-
-function restoreJson(el) {
-  const f = el.files && el.files[0];
-  if (!f) return;
-  f.text().then(txt => {
-    const parsed = JSON.parse(txt);
-    if (!parsed || !Array.isArray(parsed.students) || !Array.isArray(parsed.subjects)) {
-      throw new Error('Invalid backup');
-    }
-    db = Object.assign(fresh(), parsed);
-    save();
-    render();
-  }).catch(() => alert('Ընտրված ֆայլը Ուսանող.am-ի վավեր պահուստային պատճեն չէ։'));
-}
-
-addEventListener('storage', e => {
-  if (e.key === KEY) {
-    db = load();
-    render();
-  }
-});
 
 ensureSeedHashes().then(() => render());
 </script>
