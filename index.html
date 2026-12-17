@@ -51,12 +51,7 @@ header{
   user-select:none;
 }
 .logo span em{font-style:normal;color:var(--g)}
-.nav-strip{
-  display:flex;
-  gap:6px;
-  flex-wrap:wrap;
-  margin-bottom:16px;
-}
+.nav-strip{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .nav-pill{
   background:#fff;
   color:var(--ink);
@@ -68,12 +63,8 @@ header{
   cursor:pointer;
   margin:0;
 }
-.nav-pill.active,.nav-pill:hover{
-  background:var(--b);
-  color:#fff;
-  border-color:var(--b);
-}
-main{max-width:1060px;margin:20px auto;padding:0 14px 48px}
+.nav-pill.active,.nav-pill:hover{background:var(--b);color:#fff;border-color:var(--b)}
+main{max-width:1080px;margin:20px auto;padding:0 14px 48px}
 .card{
   background:var(--card);
   border:1px solid var(--line);
@@ -83,12 +74,7 @@ main{max-width:1060px;margin:20px auto;padding:0 14px 48px}
   box-shadow:0 3px 14px rgba(15,76,129,.04);
 }
 h1,h2,h3{margin:0 0 12px;line-height:1.3}
-h2{
-  border-bottom:1px solid var(--line);
-  padding-bottom:9px;
-  text-align:center;
-  color:var(--b2);
-}
+h2{border-bottom:1px solid var(--line);padding-bottom:9px;text-align:center;color:var(--b2)}
 label{display:block;margin:10px 0 4px;font-weight:600;font-size:13.5px}
 input,select,textarea{
   width:100%;
@@ -289,8 +275,8 @@ th{color:var(--muted);font-size:12.5px;background:#f8fbfd}
 <main></main>
 
 <script>
-const KEY = 'usanogh_am_v4';
-const FALLBACK_KEYS = ['usanogh_am_v3', 'usanogh_am_v2', 'usanogh_am_v1'];
+const KEY = 'usanogh_am_v5';
+const FALLBACK_KEYS = ['usanogh_am_v4', 'usanogh_am_v3', 'usanogh_am_v2', 'usanogh_am_v1'];
 const ADMIN_EMAIL = 'xachikghukasyan36@gmail.com';
 const DEFAULT_PASS = '@Xach2008';
 
@@ -383,15 +369,15 @@ function fresh() {
     academicYear: '2026-2027',
     semesterClosed: { sem1: false, sem2: false },
     subjects: [
-      { id: 'sub_1', name: 'Ընդհանուր հոգեբանություն', course: 1, year: '2026-2027', status: 'Ակտիվ', archived: false },
-      { id: 'sub_2', name: 'Ֆոտոկոմպոզիցիա', course: 1, year: '2026-2027', status: 'Ակտիվ', archived: false },
-      { id: 'sub_3', name: 'Օտար լեզու', course: 1, year: '2026-2027', status: 'Ակտիվ', archived: false },
-      { id: 'sub_4', name: 'ՏՀՏ', course: 1, year: '2026-2027', status: 'Ակտիվ', archived: false },
-      { id: 'sub_5', name: 'Հայոց լեզու և խոսքի մշակույթ', course: 1, year: '2026-2027', status: 'Ակտիվ', archived: false },
-      { id: 'sub_6', name: 'Ֆիզկուլտուրա', course: 1, year: '2026-2027', status: 'Ակտիվ', archived: false },
-      { id: 'sub_7', name: 'Գեղարվեստական լուսանկարչության հիմունքները', course: 1, year: '2026-2027', status: 'Ակտիվ', archived: false },
-      { id: 'sub_8', name: 'Հայոց պատմության հիմնահարցերը', course: 1, year: '2026-2027', status: 'Ակտիվ', archived: false },
-      { id: 'sub_9', name: 'Մանկավարժության հիմունքները', course: 1, year: '2026-2027', status: 'Ակտիվ', archived: false }
+      { id: 'sub_1', name: 'Ընդհանուր հոգեբանություն', course: 1, year: '2026-2027', doctorName: 'Ա․ ՖԻՐՅԱՆ', status: 'Ակտիվ', archived: false },
+      { id: 'sub_2', name: 'Ֆոտոկոմպոզիցիա', course: 1, year: '2026-2027', doctorName: 'Ա․ ԱՂԱՋԱՆՅԱՆ', status: 'Ակտիվ', archived: false },
+      { id: 'sub_3', name: 'Օտար լեզու', course: 1, year: '2026-2027', doctorName: 'Հ․ Բալասանյան', status: 'Ակտիվ', archived: false },
+      { id: 'sub_4', name: 'ՏՀՏ', course: 1, year: '2026-2027', doctorName: 'Ա․ Թադևոսյան', status: 'Ակտիվ', archived: false },
+      { id: 'sub_5', name: 'Հայոց լեզու և խոսքի մշակույթ', course: 1, year: '2026-2027', doctorName: 'Ռ․ Հարությունյան', status: 'Ակտիվ', archived: false },
+      { id: 'sub_6', name: 'Ֆիզկուլտուրա', course: 1, year: '2026-2027', doctorName: 'Ա․ Ստեփանյան', status: 'Ակտիվ', archived: false },
+      { id: 'sub_7', name: 'Գեղարվեստական լուսանկարչության հիմունքները', course: 1, year: '2026-2027', doctorName: 'Ա․Ա․ Խաչատրյան', status: 'Ակտիվ', archived: false },
+      { id: 'sub_8', name: 'Հայոց պատմության հիմնահարցերը', course: 1, year: '2026-2027', doctorName: 'Հ․ Բալասանյան', status: 'Ակտիվ', archived: false },
+      { id: 'sub_9', name: 'Մանկավարժության հիմունքները', course: 1, year: '2026-2027', doctorName: 'Հ․ Բալասանյան', status: 'Ակտիվ', archived: false }
     ],
     schedule: JSON.parse(JSON.stringify(SEED_SCHEDULE)),
     unifiedEntries: [],
@@ -447,6 +433,10 @@ function load() {
     if (!Array.isArray(merged.doctors) || merged.doctors.length === 0) {
       merged.doctors = SEED_DOCTORS.map(d => ({ ...d, pass: '' }));
     }
+    if (!Array.isArray(merged.assignments)) merged.assignments = [];
+    if (!Array.isArray(merged.submissions)) merged.submissions = [];
+    if (!Array.isArray(merged.unifiedEntries)) merged.unifiedEntries = [];
+    if (!Array.isArray(merged.passwordResetRequests)) merged.passwordResetRequests = [];
     return merged;
   } catch (e) {
     return base;
@@ -637,9 +627,8 @@ function buildScheduleCalendarBlock(studentId) {
       if (effAtt === 'absent') attHtml = `<span class="att-pill absent">Բացակա</span>`;
 
       let grDisplay = '—';
-      if (grRec) {
-        grDisplay = grRec.checkedOnly ? scoreBadge('ՍՏՈՒԳՎԱԾ') : scoreBadge(grRec.score);
-      } else if (entry && (entry.checkedOnly || (entry.score !== '' && entry.score !== undefined))) {
+      if (grRec) grDisplay = grRec.checkedOnly ? scoreBadge('ՍՏՈՒԳՎԱԾ') : scoreBadge(grRec.score);
+      else if (entry && (entry.checkedOnly || (entry.score !== '' && entry.score !== undefined))) {
         grDisplay = entry.checkedOnly ? scoreBadge('ՍՏՈՒԳՎԱԾ') : scoreBadge(entry.score);
       }
 
@@ -801,7 +790,7 @@ function publicSectionContent() {
       <h2>Ուսումնական նյութ (Google Classroom ոճով)</h2>
       ${isStaff ? `
         <div class="item-box">
-          <h3>Ավելացնել հանձնարարություն / նյութ</h3>
+          <h3>Ավելացնել հանձնարարություն / ուսումնական նյութ</h3>
           <div class="row">
             ${opt('as_sub', 'Առարկա', activeSubs)}
             ${inp('as_title', 'Վերնագիր (օրինակ՝ Ռեֆերատ)')}
@@ -925,7 +914,6 @@ function generateAiTest() {
     for (let v = 1; v <= vars; v++) {
       let qIdx = 1;
       let qBlocks = '';
-
       for (let i = 0; i < nChoice; i++) {
         const tp = topics[(i + v - 1) % topics.length];
         qBlocks += `<div class="a4-q"><b>${qIdx++}. [Ընտրովի • ${perQ} միավոր]</b> Ըստ «${esc(tp)}» թեմայի (${esc(diff)} մակարդակ) ընտրեք ճիշտ տարբերակը՝
@@ -991,17 +979,7 @@ function submitStudentWork(assId) {
   const fileName = fEl && fEl.files && fEl.files[0] ? fEl.files[0].name : '';
   const nowIso = toIsoDate(new Date());
   const isLate = nowIso > ass.dueDate;
-  db.submissions.push({
-    id: uid(),
-    assignmentId: assId,
-    studentId: me.id,
-    studentName: me.name,
-    note,
-    fileName,
-    at: new Date().toLocaleString('hy-AM'),
-    isLate,
-    grade: ''
-  });
+  db.submissions.push({ id: uid(), assignmentId: assId, studentId: me.id, studentName: me.name, note, fileName, at: new Date().toLocaleString('hy-AM'), isLate, grade: '' });
   db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Ուսանող ${me.name}-ը ուղարկեց «${ass.title}» աշխատանքը${isLate ? ' (ուշացած)' : ''}` });
   save();
   render();
@@ -1014,39 +992,15 @@ function gradeSubmission(subId) {
   su.grade = gr;
   const ass = db.assignments.find(a => a.id === su.assignmentId);
   if (ass && gr !== '') {
-    db.grades.push({
-      id: uid(),
-      studentId: su.studentId,
-      subject: ass.subject,
-      topic: ass.title,
-      score: Number(gr),
-      checkedOnly: false,
-      desc: 'Ուսումնական նյութի գնահատական',
-      date: toIsoDate(new Date()),
-      by: me.name
-    });
+    db.grades.push({ id: uid(), studentId: su.studentId, subject: ass.subject, topic: ass.title, score: Number(gr), checkedOnly: false, desc: 'Ուսումնական նյութի գնահատական', date: toIsoDate(new Date()), by: me.name });
   }
   save();
   render();
 }
 
-function archiveAssignment(id) {
-  const a = db.assignments.find(x => x.id === id);
-  if (a) a.archived = true;
-  save();
-  render();
-}
-function restoreAssignment(id) {
-  const a = db.assignments.find(x => x.id === id);
-  if (a) a.archived = false;
-  save();
-  render();
-}
-function deleteAssignment(id) {
-  db.assignments = db.assignments.filter(x => x.id !== id);
-  save();
-  render();
-}
+function archiveAssignment(id) { const a = db.assignments.find(x => x.id === id); if (a) a.archived = true; save(); render(); }
+function restoreAssignment(id) { const a = db.assignments.find(x => x.id === id); if (a) a.archived = false; save(); render(); }
+function deleteAssignment(id) { db.assignments = db.assignments.filter(x => x.id !== id); save(); render(); }
 
 function staffLoginView() {
   return `<div class="card">
@@ -1061,9 +1015,7 @@ function staffLoginView() {
 }
 
 async function doStaffLogin() {
-  const role = val('s_role');
-  const loginVal = val('s_login').toLowerCase();
-  const pw = val('s_pass');
+  const role = val('s_role'), loginVal = val('s_login').toLowerCase(), pw = val('s_pass');
   if (!loginVal || !pw) { $('#m').textContent = 'Լրացրեք մուտքանունը և գաղտնաբառը։'; return; }
   const h = await hash(pw);
   if (role === 'admin') {
@@ -1216,6 +1168,7 @@ function studentCabinetView() {
           </tbody>
         </table>
       </div>
+      ${tab === 'materials' ? publicSectionContent() : ''}
     </div>
 
     <div class="print-only-sheet">
@@ -1250,8 +1203,7 @@ function updateMyProfile() {
   st.father = val('ed_st_father');
   if (photo) st.photo = photo;
   me.name = `${st.name} ${st.last}`;
-  save();
-  render();
+  save(); render();
 }
 
 function staffCabinetView() {
@@ -1318,9 +1270,17 @@ function staffCabinetView() {
     </div>
 
     <div class="card staff-hide-print">
-      <h3>Ուսանողների կառավարում (Խմբագրել / Տեղափոխել / Արխիվացնել / Ջնջել)</h3>
+      <h3>Ուսանողների կառավարում (Ավելացնել / Խմբագրել / Տեղափոխել / Ջնջել)</h3>
+      <div class="row">
+        ${inp('add_st_name', 'Անուն')}
+        ${inp('add_st_last', 'Ազգանուն')}
+        ${inp('add_st_email', 'Էլ․ հասցե', 'email')}
+        ${opt('add_st_course', 'Կուրս', [['1','1-ին կուրս'],['2','2-րդ կուրս'],['3','3-րդ կուրս'],['4','4-րդ կուրս']], '1')}
+      </div>
+      <button onclick="addStudentByStaff()">Ավելացնել ուսանող</button>
+
       ${stEdit ? `
-        <div class="item-box">
+        <div class="item-box" style="margin-top:12px">
           <div class="row">
             ${inp('ed_s_name', 'Անուն', 'text', stEdit.name)}
             ${inp('ed_s_last', 'Ազգանուն', 'text', stEdit.last)}
@@ -1347,21 +1307,66 @@ function staffCabinetView() {
         </tbody>
       </table>
     </div>
-    ${tab === 'tests' ? publicSectionContent() : ''}
+
+    <div class="card staff-hide-print">
+      <h3>Առարկայական ցանկ, Արխիվացում և Պահուստային JSON</h3>
+      <div class="row">
+        ${inp('new_sub_name', 'Նոր առարկայի անվանում')}
+        ${opt('new_sub_course', 'Կուրս', [['1','1-ին կուրս'],['2','2-րդ կուրս'],['3','3-րդ կուրս'],['4','4-րդ կուրս']], '1')}
+        ${inp('new_sub_doc', 'Դասախոսի անուն', 'text', me.name)}
+        ${inp('new_sub_year', 'Ուսումնական տարի', 'text', db.academicYear)}
+      </div>
+      <div class="row">
+        ${opt('new_sub_status', 'Կարգավիճակ', [['Ակտիվ', 'Ակտիվ'], ['Արխիվացված', 'Արխիվացված']])}
+        ${inp('new_sub_login', 'Դասախոսի մուտքանուն', 'text', '')}
+        ${inp('new_sub_pass', 'Դասախոսի գաղտնաբառ (8+ նիշ)', 'password', DEFAULT_PASS)}
+      </div>
+      <button onclick="addSubjectFull()">Ավելացնել առարկան և դասախոսի տվյալները</button>
+      <table>
+        <thead><tr><th>Առարկա</th><th>Կուրս / Տարի / Դասախոս</th><th>Կարգավիճակ</th><th>Գործողություն</th></tr></thead>
+        <tbody>
+          ${db.subjects.map(s => `
+            <tr>
+              <td><b>${esc(s.name)}</b></td>
+              <td>${s.course}-րդ կուրս • ${esc(s.year)} • ${esc(s.doctorName || '')}</td>
+              <td>${s.archived ? 'Արխիվացված' : esc(s.status || 'Ակտիվ')}</td>
+              <td>
+                <button class="${s.archived ? '' : 'r'}" onclick="toggleSubjectArchive('${s.id}')">${s.archived ? 'Վերականգնել' : 'Արխիվացնել'}</button>
+                <button class="r" onclick="deleteSubject('${s.id}')">Ջնջել</button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+      <div style="margin-top:16px">
+        <button class="b" onclick="backupJson()">Ներբեռնել պահուստային JSON</button>
+        <label>Վերականգնել պահուստային JSON ֆայլից</label>
+        <input type="file" accept=".json" onchange="restoreJson(this)">
+      </div>
+    </div>
+
+    ${(tab === 'tests' || tab === 'materials') ? publicSectionContent() : ''}
   `;
 }
 
 function addScheduleSlot() {
-  const dow = Number(val('sch_dow'));
-  const slot = Number(val('sch_slot'));
-  const subject = val('sch_sub');
+  const dow = Number(val('sch_dow')), slot = Number(val('sch_slot')), subject = val('sch_sub');
   if (!db.schedule[dow]) db.schedule[dow] = [];
   db.schedule[dow] = db.schedule[dow].filter(x => x.slot !== slot);
   db.schedule[dow].push({ slot, subject });
   db.schedule[dow].sort((a, b) => a.slot - b.slot);
   db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Դասացուցակի թարմացում՝ ${DAY_NAMES[dow]}, ${slot}-ին ժամ՝ ${subject}` });
-  save();
-  render();
+  save(); render();
+}
+
+function addStudentByStaff() {
+  const name = val('add_st_name'), last = val('add_st_last'), email = val('add_st_email').toLowerCase();
+  const course = Number(val('add_st_course')) || 1;
+  if (!name || !last || !email) return;
+  if (db.students.some(s => s.email.toLowerCase() === email)) return;
+  db.students.push({ id: uid(), name, last, email, course, year: db.academicYear, uni: UNI_NAME, faculty: FACULTY_NAME, chair: CHAIR_NAME, dept: DEPT_NAME, archived: false, transferredTo: '', pass: '' });
+  db.memoryHistory.push({ at: new Date().toLocaleString('hy-AM'), text: `Ավելացվեց ուսանող՝ ${name} ${last}` });
+  save(); render();
 }
 
 function saveStudentEdit(id) {
@@ -1371,20 +1376,11 @@ function saveStudentEdit(id) {
   s.last = val('ed_s_last') || s.last;
   s.transferredTo = val('ed_s_tr');
   editStudentId = null;
-  save();
-  render();
-}
-function deleteStudent(id) {
-  db.students = db.students.filter(s => s.id !== id);
-  save();
-  render();
-}
-
-function saveYearAndSemester() {
-  db.academicYear = val('yr_sel') || '2026-2027';
-  db.semesterClosed[val('sem_close_sel')] = true;
   save(); render();
 }
+function deleteStudent(id) { db.students = db.students.filter(s => s.id !== id); save(); render(); }
+
+function saveYearAndSemester() { db.academicYear = val('yr_sel') || '2026-2027'; db.semesterClosed[val('sem_close_sel')] = true; save(); render(); }
 function advanceCourseYear() {
   const p = db.academicYear.split('-').map(Number);
   if (p.length === 2) db.academicYear = `${p[0] + 1}-${p[1] + 1}`;
@@ -1422,9 +1418,40 @@ function saveUnifiedEntry() {
   save(); render();
 }
 
+async function addSubjectFull() {
+  const name = val('new_sub_name'), course = Number(val('new_sub_course')) || 1, doctorName = val('new_sub_doc');
+  const year = val('new_sub_year') || db.academicYear, status = val('new_sub_status') || 'Ակտիվ';
+  const login = val('new_sub_login').toLowerCase(), pw = val('new_sub_pass');
+  if (!name) return;
+  db.subjects.push({ id: uid(), name, course, doctorName, year, status, archived: status === 'Արխիվացված' });
+  if (login && pw.length >= 8 && !db.doctors.some(d => d.login.toLowerCase() === login)) {
+    db.doctors.push({ id: uid(), name: doctorName || name, spec: name, login, pass: await hash(pw), off: false });
+  }
+  save(); render();
+}
 function toggleSubjectArchive(id) {
   const sub = db.subjects.find(s => s.id === id);
-  if (sub) { sub.archived = !sub.archived; save(); render(); }
+  if (sub) { sub.archived = !sub.archived; sub.status = sub.archived ? 'Արխիվացված' : 'Ակտիվ'; save(); render(); }
+}
+function deleteSubject(id) { db.subjects = db.subjects.filter(s => s.id !== id); save(); render(); }
+
+function backupJson() {
+  const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `usanogh-am-backup-${toIsoDate(new Date())}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function restoreJson(el) {
+  const f = el.files && el.files[0];
+  if (!f) return;
+  f.text().then(txt => {
+    const parsed = JSON.parse(txt);
+    if (!parsed || !Array.isArray(parsed.students)) throw new Error('Invalid');
+    db = Object.assign(fresh(), parsed);
+    save(); render();
+  }).catch(() => alert('Անվավեր պահուստային ֆայլ։'));
 }
 
 ensureSeedHashes().then(() => render());
